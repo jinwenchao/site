@@ -1,11 +1,11 @@
 /* ================== 全局变量(配色方案) ================== */
 :root{
-    --primary-color: #3f51b5;           /* 主色 靛蓝 */
-    --accent-color: #009688;            /* 强调色 蓝绿 */
-    --text-color: #212121;              /* 文字颜色 深灰 */
-    --background-color: #fafafa;        /* 背景色 浅灰 */
-    --card-background-color: #ffffff;   /* 卡片背景色 白色 */
-    --border: #e0e0e0;                  /* 边框颜色 浅灰 */
+    --primary-color: #3f51b5;         /* 主色 靛蓝 */
+    --accent-color: #009688;          /* 强调色 蓝绿 */
+    --text-color: #212121;            /* 文字颜色 深灰 */
+    --background-color: #fafafa;      /* 背景色 浅灰 */
+    --card-background-color: #ffffff; /* 卡片背景色 白色 */
+    --border: #e0e0e0;                /* 边框颜色 浅灰 */
     --box-shadow: 0 2px 8px rgba(0, 0,0, .08); /* 阴影效果 */
 }
 *{
@@ -42,7 +42,7 @@ a{
 }
 .logo{
     font-size: 1.25rem;                       /* 设置字体大小 */
-    color: #ffffff;                           /* 设置文字颜色 */
+    color: #ffffff;                         /* 设置文字颜色 */
     font-weight: bold;                        /* 设置字体加粗 */
 }
 .nav-menu{
@@ -50,7 +50,7 @@ a{
     gap: 8px;                                /* 设置间距 */
 }
 .nav-link{
-    color: #ffffff;                          /* 设置文字颜色 */
+    color: #ffffff;                        /* 设置文字颜色 */
     padding: 8px 12px;                       /* 设置内边距 */
     border-radius: 4px;                      /* 设置圆角 */
     transition: background-color .3s;        /* 设置过渡效果 */
@@ -62,18 +62,112 @@ a{
 .hero{
     background: linear-gradient(135deg, var(--primary-color), var(--accent-color));  /* 设置背景色 */
     color: #ffffff;                        /* 设置文字颜色 */
-    text-align: center;                    /* 设置文字居中 */
-    padding: 120px 20px;                   /* 设置内边距 */
+    text-align: center;                      /* 设置文字居中 */
+    padding: 120px 20px;                      /* 设置内边距 */
 }
 .hero h1{
-    font-size: 2.2rem;                     /* 设置标题字体大小 */
-    font-weight: bold;                     /* 设置标题加粗 */
-    margin-bottom: 12px;                   /* 设置下边距 */
+    font-size: 2.2rem;                       /* 设置标题字体大小 */
+    font-weight: bold;                        /* 设置标题加粗 */
+    margin-bottom: 12px;                     /* 设置下边距 */
     color: #ffffff;                        /* 设置标题颜色 */
 }
 .hero p{
-    font-size: 1.1rem;                     /* 设置段落字体大小 */
-    opacity: .9;                           /* 设置透明度 */
-    margin-bottom: 28px;                   /* 设置下边距 */
+    font-size: 1.1rem;                       /* 设置段落字体大小 */
+    opacity: .9;                             /* 设置透明度 */
+    margin-bottom: 28px;                     /* 设置下边距 */
     color: #ffffff;                        /* 设置段落颜色 */
+}
+/* ==================  主域内容标题区 ==================  */
+.container{
+    max-width: 1100px;          /* 最大宽度 */
+    margin: 0 auto;             /* 居中 */
+    padding:50px 20px;          /* 内边距 */
+}
+.section-title{
+    font-size: 1.8rem;          /* 设置标题字体大小 */
+    font-weight: bold;          /* 设置标题加粗 */
+    margin-bottom: 36px;        /* 设置下边距 */
+    text-align: center;         /* 设置文字居中 */
+    color: var(--primary-color);/* 设置标题颜色 */
+}
+/* ==================  主域内容卡片区 ==================  */
+.context-grid{
+    display: grid;              /* 使用网格布局 */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));    /* 自动适应列数 */
+    repeat(auto-fill, minmax(280px, 1fr));    /* 自动适应列数 */
+    gap: 24px;                  /* 设置网格间距 */  
+}
+.context-card{
+    background: var(--card-background);/* 设置背景色 */
+    border: 1px solid var(--border);   /* 设置边框 */
+    border-radius: 10px;               /* 设置圆角 */
+    overflow: hidden;                  /* 隐藏溢出内容 */
+    box-shadow: var(--box-shadow);     /* 设置阴影效果 */
+    transition: transform .25s, box-shadow .25s;  /* 设置过渡效果 */
+}
+.container .context-card:hover{
+    transform: translateY(-6px);      /* 设置悬停时的位移 */
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .15);   /* 设置悬停时的阴影效果 */
+}
+.card-thumb{
+    display: flex;                    /* 使用弹性布局 */
+    height: 150px;                    /* 设置高度 */
+    align-items: center;              /* 垂直居中 */
+    justify-content: center;          /* 水平居中 */
+    background: linear-gradient(135deg, var(--background-color), var(--accent-color));  /* 设置背景色 */
+    color: #ffffff;                 /* 设置文字颜色 */
+    font-size: 1.6rem;                /* 设置字体大小 */    
+    font-weight: bold;                /* 设置字体加粗 */
+    letter-spacing: 1px;              /* 设置字母间距 */
+}
+.card-body{
+    padding: 18px 20px 22px;          /* 设置内边距 */
+}
+.card-title{
+    font-size: 1.15rem;               /* 设置标题字体大小 */
+    margin-bottom: 12px;              /* 设置下边距 */
+}
+.card-text{
+    font-size: .92rem;               /* 设置段落字体大小 */
+    color: #666666;                /* 设置段落颜色 */
+    margin-bottom: 14px;              /* 设置下边距 */
+}
+.card-link{
+    font-size: .9rem;                /* 设置链接字体大小 */
+    color: var(--accent-color);      /* 设置链接颜色 */
+    font-weight: bold;                /* 设置链接加粗 */
+}
+.card-link:hover{
+    text-decoration: underline;        /* 设置悬停时的下划线 */
+}
+/* ==================  底部页脚区 ==================  */
+footer{
+    background-color: #2b2b2b;     /* 设置背景色 */
+    color: #bbbbbb;                /* 设置文字颜色 */
+    text-align: center;              /* 设置文字居中 */
+    padding: 24px 20px;              /* 设置内边距 */
+    margin-top: 40px;                /* 设置上边距 */
+    font-size: .9rem;                /* 设置字体大小 */
+    position: relative;               /* 设置定位 */
+}
+.footer-email{
+    position: absolute;              /* 绝对定位到页脚内 */
+    right: 224px;                     /* 距右边 24px */
+    bottom: 20px;                    /* 距底部 20px */
+    display: inline-flex;            /* 让图标垂直居中 */
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;              /* 圆形底座 */
+    background-color: rgba(255,255,255,.1);  /* 半透明白底 */
+    transition: background-color .25s, transform .25s;
+}
+.footer-email:hover{
+    background-color: rgba(255,255,255,.25); /* 悬停变亮 */
+    transform: translateY(-3px);              /* 轻微上浮 */
+}
+
+.footer-email svg{
+    display: block;
 }
