@@ -15,21 +15,55 @@
         <!-- 导航栏 -->
         <nav class="nav-menu" id="navMenu">
           <a href="#" class="nav-link active">首页</a>
-          <a href="#" class="nav-link">关于</a>
-          <a href="#" class="nav-link">服务</a>
-          <a href="#" class="nav-link">联系</a>
+          <a href="#hero" class="nav-link">关于</a>
+          <a href="#maincontext" class="nav-link">服务</a>
+          <a href="#footer" class="nav-link">联系</a>
         </nav>      
       </div>
     </header>
 
     <!-- Hero 主视觉区 -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <h1>欢迎来到我的网站</h1>
       <p>这是一个建站网站，展示了网站的准备、设计、编码和部署上线的过程。</p>
     </section>
     <!-- 内容列表区 -->
+    <main class="container" id="maincontext">
+      <h2 class="section-title">建站信息</h2>
+      <div class="context-grid">
+        <article class="context-card">
+          <div class="card-thumb">建站准备</div>
+          <div class="card-body">
+            <h3 class="card-title">建站准备</h3>
+            <p class="card-text">在建站之前，需要进行充分的准备工作</p
+            <a href="#" class="card-link">了解更多</a>
+          </div>
+        </article>
+        <article class="context-card">
+          <div class="card-thumb">整体设计</div>
+          <div class="card-body">
+            <h3 class="card-title">整体设计</h3>
+            <p class="card-text">结构设计、配色设计、尺寸设计和元素设计</p>
+            <a href="#" class="card-link">了解更多</a>
+          </div>
+        </article>
+        <article class="context-card">
+          <div class="card-thumb">编码实现</div>
+          <div class="card-body">
+            <h3 class="card-title">编码实现</h3>
+            <p class="card-text">HTML、CSS、JavaScript的编码实现</p>
+            <a href="#" class="card-link">了解更多</a>
+          </div>          
+        </article>
+      </div>
+    </main>
 
     <!-- 底部页脚区 -->
+    <footer id="footer">
+      <p>&copy; 2026 My Site. All rights reserved.</p>
 
+      <a href="mailto:aeropeak@126.com" class="footer-email" aria-label="Email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16v16H4z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+    </footer>
   </body>
 </html>
