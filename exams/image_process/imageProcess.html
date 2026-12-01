@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图形图像处理（2）- 复习要点详情</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4a90e2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back:hover { text-decoration: underline; }
+        header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 28px 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        header h1 { font-size: 24px; margin-bottom: 6px; }
+        header p { font-size: 14px; opacity: 0.9; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .card h2 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eef2f7;
+        }
+        .card ul { padding-left: 20px; }
+        .card li { margin-bottom: 10px; font-size: 15px; color: #444; }
+        
+        /* 新增：解题示例专属样式 */
+        .example-section {
+            margin-bottom: 18px;
+        }
+        .example-section:last-child {
+            margin-bottom: 0;
+        }
+        .example-section h3 {
+            font-size: 15px;
+            color: #357abd;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .example-section h3::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 15px;
+            background: #4a90e2;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+        .problem-box {
+            background: #f8fafd;
+            border: 1px solid #e1e8f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        .diagram-box {
+            text-align: center;
+            background: #fafbfc;
+            border: 1px dashed #d5dfe9;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .diagram-box svg,
+        .diagram-box img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        .diagram-caption {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+        .idea-text {
+            font-size: 15px;
+            color: #444;
+            background: #f4f8fb;
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+        .steps-list {
+            padding-left: 20px;
+            font-size: 15px;
+            color: #444;
+        }
+        .steps-list li {
+            margin-bottom: 12px;
+        }
+        .math-formula {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            background: #f1f4f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #1a252f;
+        }
+        .math-block {
+            display: block;
+            margin: 6px 0;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-left: 3px solid #4a90e2;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            color: #2c3e50;
+        }
+
+        .tip {
+            background: #fff8e6;
+            border-left: 4px solid #f0ad4e;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .tip strong { color: #d68910; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back">← 返回课程列表</a>
+        
+        <header>
+            <h1>图形图像处理（2）</h1>
+            <p>详细复习要点与备考建议</p>
+        </header>
+
+        <!-- 新增：典型解题示例卡片 -->
+        <div class="card">
+            <h2>一、百叶窗文字动画效果</h2>
+            
+            <!-- 1. 题目说明 -->
+            <div class="example-section">
+                <h3>1. 题目说明</h3>
+                <div class="problem-box">
+                    用蒙版工具以自己姓名首字母做出如下效果（百叶窗文字）
+                </div>
+            </div>
+
+            <!-- 2. 图片（内嵌几何示意图） -->
+            <div class="example-section">
+                <h3>2. 姓名示意图</h3>
+                <div class="diagram-box">
+                    <img src="name.png" alt="几何示意图">
+                    <div class="diagram-caption">图 1：以Z W为例展开介绍</div>
+                </div>
+            </div>
+
+            <!-- 3. 解题思路 -->
+            <div class="example-section">
+                <h3>3. 解题思路</h3>
+                <div class="idea-text">
+                    思路是做两层横线（背景细灰线 + 字母内部粗黑线），并利用剪切蒙版（Clipping Mask）把粗黑线限制在姓名首字母的轮廓里。
+                </div>
+            </div>
+
+            <!-- 4. 解题步骤说明 -->
+            <div class="example-section">
+                <h3>4. 制作步骤说明</h3>
+                <p>推荐参数配置：</p>
+                <span class="math-block">
+                    <ul>
+                        <li>画布尺寸：800 × 400 px（色彩模式：RGB）</li>
+                        <li>底层浅灰细线：描边色 #CCCCCC、描边粗细 1 pt、垂直间距 6 pt</li>
+                        <li>顶层深黑粗线：描边色 #000000、描边粗细 3 pt、垂直间距 6 pt</li>
+                        <li>字体设置：粗体无衬线字体（如 Arial Black、思源黑体 Bold），字号约 180 pt</li>
+                    </ul>             
+                </span>
+                <ol class="steps-list">
+                    <li>
+                        <strong>制作百叶窗横线：</strong>
+                        <ol>
+                            <li>创建背景浅灰横线，使用直线工具按住Shift键绘制水平线，填充：无，描边：浅灰色（#CCCCCC），描边粗细：1pt。</li>
+                            <li>选中该线条，执行对象>变换>移动，设置垂直距离6pt,点击复制，然后按Ctrl+D,铺满画面高度</li>
+                            <li>Ctrl+A选中全部横线，按Ctrl+G编组，命名为“浅灰横线”,并锁定该图层。</li>
+                            <li>按以上步骤制作“深黑粗线”图层。描边：纯黑色（#000000），描边粗细：3pt,其余参数相同。</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>输入姓名并转轮廓：</strong>
+                        <ol>
+                            <li>选择文字工具（T），在画布中央偏右位置输入大写字母 ZW。</li>
+                            <li>设置为粗体无衬线字体（如 Arial Black），字号调至 180 pt 左右，适当调整字间距与位置。</li>
+                            <li>选中文字，点击顶部菜单：文字 > 创建轮廓（快捷键 Ctrl + Shift + O ）。</li>
+                            <li>保持选中状态，点击顶部菜单：对象 > 取消编组（快捷键 Ctrl + Shift + G ）。</li>
+                            <li>保持三个字母同时处于选中状态，点击顶部菜单：对象 > 复合路径 > 建立</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>蒙版生成百叶窗文字：</strong>
+                        <ol>
+                            <li>检查图层位置，从上到下依次为“复合路径”、“深黑粗线”、“浅灰横线”。</li>
+                            <li>图层面板中，按住Shift键，分别点击“复合路径”和“深黑路径”右侧的目标园点，选中这两个图层。</li>
+                            <li>点击顶部菜单：对象>剪切蒙版>建立</li>
+                            <li>画布上出现如上的效果，图层面板中生成一个新的剪切组</li>
+                            <li>文件>存储为:百叶窗文字-zw.ai文件，文件>导出>导出为百叶窗-zw.png文件</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>二、百叶窗文字动画效果</h2>
+            
+            <!-- 1. 题目说明 -->
+            <div class="example-section">
+                <h3>1. 题目说明</h3>
+                <div class="problem-box">
+                    请用形状生成器做出如下效果（C型图标）
+                </div>
+            </div>
+
+            <!-- 2. 图片（内嵌几何示意图） -->
+            <div class="example-section">
+                <h3>2. 姓名示意图</h3>
+                <div class="diagram-box">
+                    <img src="C_img.png" alt="C型图标">
+                    <div class="diagram-caption">图 2：为快捷操作可以在透明底图基础上绘制</div>
+                </div>
+            </div>
+
+            <!-- 3. 解题思路 -->
+            <div class="example-section">
+                <h3>3. 解题思路</h3>
+                <div class="idea-text">
+                    思路是做两层横线（背景细灰线 + 字母内部粗黑线），并利用剪切蒙版（Clipping Mask）把粗黑线限制在姓名首字母的轮廓里。
+                </div>
+            </div>
+
+            <!-- 4. 解题步骤说明 -->
+            <div class="example-section">
+                <h3>4. 制作步骤说明</h3>
+                <p>推荐参数配置：</p>
+                <span class="math-block">
+                    <ul>
+                        <li>画布尺寸：800 × 400 px（色彩模式：RGB）</li>
+                        <li>底层浅灰细线：描边色 #CCCCCC、描边粗细 1 pt、垂直间距 6 pt</li>
+                        <li>顶层深黑粗线：描边色 #000000、描边粗细 3 pt、垂直间距 6 pt</li>
+                        <li>字体设置：粗体无衬线字体（如 Arial Black、思源黑体 Bold），字号约 180 pt</li>
+                    </ul>             
+                </span>
+                <ol class="steps-list">
+                    <li>
+                        <strong>制作百叶窗横线：</strong>
+                        <ol>
+                            <li>创建背景浅灰横线，使用直线工具按住Shift键绘制水平线，填充：无，描边：浅灰色（#CCCCCC），描边粗细：1pt。</li>
+                            <li>选中该线条，执行对象>变换>移动，设置垂直距离6pt,点击复制，然后按Ctrl+D,铺满画面高度</li>
+                            <li>Ctrl+A选中全部横线，按Ctrl+G编组，命名为“浅灰横线”,并锁定该图层。</li>
+                            <li>按以上步骤制作“深黑粗线”图层。描边：纯黑色（#000000），描边粗细：3pt,其余参数相同。</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>输入姓名并转轮廓：</strong>
+                        <ol>
+                            <li>选择文字工具（T），在画布中央偏右位置输入大写字母 ZW。</li>
+                            <li>设置为粗体无衬线字体（如 Arial Black），字号调至 180 pt 左右，适当调整字间距与位置。</li>
+                            <li>选中文字，点击顶部菜单：文字 > 创建轮廓（快捷键 Ctrl + Shift + O ）。</li>
+                            <li>保持选中状态，点击顶部菜单：对象 > 取消编组（快捷键 Ctrl + Shift + G ）。</li>
+                            <li>保持三个字母同时处于选中状态，点击顶部菜单：对象 > 复合路径 > 建立</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>蒙版生成百叶窗文字：</strong>
+                        <ol>
+                            <li>检查图层位置，从上到下依次为“复合路径”、“深黑粗线”、“浅灰横线”。</li>
+                            <li>图层面板中，按住Shift键，分别点击“复合路径”和“深黑路径”右侧的目标园点，选中这两个图层。</li>
+                            <li>点击顶部菜单：对象>剪切蒙版>建立</li>
+                            <li>画布上出现如上的效果，图层面板中生成一个新的剪切组</li>
+                            <li>文件>存储为:百叶窗文字-zw.ai文件，文件>导出>导出为百叶窗-zw.png文件</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+
+        
+
+        <div class="tip">
+            <strong>备考建议：</strong>每天至少做2–3道综合题，重点练习历年真题中的计算题。考试时注意书写步骤完整，答案要规范。建议考前3天把错题本过一遍。
+        </div>
+    </div>
+</body>
+</html>
