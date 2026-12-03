@@ -390,7 +390,94 @@
                         <ol>
                             <li>选中等距网格线，点击视图>参考线>释放参考线，对象>实时上色>建立，按K或者在左侧栏中找到实时上色工具</li>
                             <li>按shift+M,鼠标放到对应的区域会变化，按给出的图形，选择对应的颜色，绘制出立体图形</li>
-                            <li>文件>存储为:立体图.ai文件，文件>导出>导出为立体图.png文件<a href="diagram.rar"> d</a></li>
+                            <li>文件>存储为:立体图.ai文件，文件>导出>导出为立体图.png文件<!--<a href="diagram.rar"> d</a>--></li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>四、日出</h2>
+            
+            <!-- 1. 题目说明 -->
+            <div class="example-section">
+                <h3>1. 题目说明</h3>
+                <div class="problem-box">
+                    这是一张经典的极简扁平风日出插画，核心在于色块对比与曲线的绘制
+                </div>
+            </div>
+
+            <!-- 2. 图片（内嵌几何示意图） -->
+            <div class="example-section">
+                <h3>2. 日出示意图</h3>
+                <div class="diagram-box">
+                    <img src="sunrise.png" alt="立体示意图">
+                    <div class="diagram-caption">图 3：日出图</div>
+                </div>
+            </div>
+
+            <!-- 3. 解题思路 -->
+            <div class="example-section">
+                <h3>3. 解题思路</h3>
+                <div class="idea-text">
+                    在 Adobe Illustrator 中使用形状叠加+钢笔勾线+路径查找器裁切制作该图形。
+                </div>
+            </div>
+
+            <!-- 4. 解题步骤说明 -->
+            <div class="example-section">
+                <h3>4. 制作步骤说明</h3>
+                <p>推荐参数配置：</p>
+                <span class="math-block">
+                    <ul>
+                        <li>画布尺寸：400 × 300 px（色彩模式：RGB）</li>
+                        <li>打开[窗口 > 色板库> 颜色]方便取色</li>
+                        <li>参考取色（近似值）:
+                        	<ul>
+                        		<li>天空上部灰： #E8E8E8</li>
+                        		<li>天空下浅灰：	#F2F2F2</li>
+                        		<li>海绵浅蓝色： DCE6E8</li>
+                        		<li>太阳橙颜色： E8611A</li>
+                        		<li>道路黑颜色： 000000</li>
+                        	</ul>
+                        </li>
+                        <li>所有形状都是无边框</li>
+                    </ul>             
+                </span>
+                <ol class="steps-list">
+                    <li>
+                        <strong>制作背景（天空、海面、天空、太阳）：</strong>
+                        <ol>
+                            <li>用矩形工具绘制一个覆盖整个画板的矩形，填充#F2F2F2F2,作为底色，绘制一个覆盖上半部分的矩形画面40%，填充#E8E8E8,绘制第三个矩形，覆盖下半部分的矩形，画面60%，填充#ECE6E8,陆地</li>
+                            <li>用椭圆工具按住Shift,画一个正圆，填充#E8611A,描边无</li>
+                            <li>把陆地的区域放到太阳的上一个图层，太阳会露出上半部分。</li>
+                            <li>按第一步操作在陆地的上面绘制等分三个区域，分别填充颜色，放到太阳的下一层。</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>绘制波浪线：</strong>
+                        <ol>
+                            <li>用直线工具按住Shift画一条水平直线 </li>
+                            <li>执行[效果 > 扭曲和变换 > 波纹效果]</li>
+                            <li>波纹效果参数设置：
+                            	<ul>
+                            		<li>数量： 3（波峰数量）</li>
+                            		<li>大小： 5（波幅高度）</li>
+                            		<li>点： 平滑</li>
+                            	</ul>
+                            </li>
+                            <li>确定后，如果需要编辑，执行[对象 > 扩展外观]把它变成真实路径</li>
+                        </ol>
+                    </li>
+                    <li>
+                        <strong>绘制河流：</strong>
+                        <ol>
+                            <li>从底部开始：在画板底部偏左位置点击第一个锚点</li>
+                            <li>左侧曲线，向上绘制，先向右完，再向左弯，形成一个S型，收束到太阳下面</li>
+                            <li>顶部封口，太阳下面画一条短横线链接左右两侧</li>
+                            <li>右侧曲线，从底部往上画，注意弧度，形成左宽右窄，形成一个S型，收束到太阳下面，跟顶部形成闭合路径</li>
+                            <li>文件>存储为:日出.ai文件，文件>导出>导出为日出.png文件<!--<a href="sunrise.rar"> s</a>--></li>
                         </ol>
                     </li>
                 </ol>
