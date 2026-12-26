@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心理健康教育 · 期末复习</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+    }
+    button, textarea {
+        font-family: inherit;
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* SECTION: header */
+    .page-header {
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        color: #fff;
+        border-radius: 12px;
+        padding: 26px 24px 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 4px 0;
+        margin-bottom: 10px;
+    }
+    .back-link:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+    .page-header h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+        font-size: 14px;
+        opacity: 0.92;
+    }
+    .exam-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        font-size: 13px;
+    }
+    .exam-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* SECTION: progress bar */
+    .sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #e5ebf3;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(74, 144, 226, 0.08);
+        margin-bottom: 24px;
+        backdrop-filter: blur(6px);
+    }
+    .bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding: 10px 16px;
+    }
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 18px;
+        font-size: 14px;
+        color: #555;
+    }
+    .stats strong {
+        color: #4a90e2;
+        font-size: 16px;
+    }
+    .bar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .btn-ghost {
+        padding: 8px 14px;
+        min-height: 38px;
+        border: 1px solid #cddff5;
+        background: #fff;
+        color: #357abd;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+        background: #f0f7ff;
+        border-color: #4a90e2;
+    }
+    .btn-ghost.active {
+        background: #e8f2ff;
+        border-color: #4a90e2;
+    }
+
+    /* SECTION: section headings */
+    .section-block {
+        margin-bottom: 28px;
+    }
+    .section-block > h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        color: #2c3e50;
+        margin-bottom: 14px;
+    }
+    .section-block > h2 .sec-count {
+        font-size: 13px;
+        font-weight: 400;
+        color: #7b8ba1;
+    }
+    .section-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #4a90e2;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        flex: 0 0 auto;
+    }
+
+    /* SECTION: choice cards */
+    .q-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .q-card.is-correct {
+        border-left-color: #3aa876;
+    }
+    .q-card.is-wrong {
+        border-left-color: #e05b57;
+    }
+    .q-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .q-num {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eaf3ff;
+        color: #357abd;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    .q-text {
+        font-size: 16px;
+        font-weight: 500;
+        color: #2c3e50;
+        min-width: 0;
+    }
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+    .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 13px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #444;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .option:hover:not(:disabled) {
+        border-color: #4a90e2;
+        background: #f7fbff;
+    }
+    .option:disabled {
+        cursor: default;
+        opacity: 1;
+    }
+    .opt-letter {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #f0f4f9;
+        color: #5b6b80;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 1px;
+    }
+    .opt-text {
+        min-width: 0;
+    }
+    .option.correct {
+        border-color: #3aa876;
+        background: #edf9f3;
+        color: #1e6b4b;
+    }
+    .option.correct .opt-letter {
+        background: #3aa876;
+        color: #fff;
+    }
+    .option.wrong {
+        border-color: #e05b57;
+        background: #fdf1f0;
+        color: #b03a37;
+    }
+    .option.wrong .opt-letter {
+        background: #e05b57;
+        color: #fff;
+    }
+    .q-card.answer-shown .option.correct {
+        border-color: #3aa876;
+        background: #edf9f3;
+        color: #1e6b4b;
+    }
+    .q-card.answer-shown .option.correct .opt-letter {
+        background: #3aa876;
+        color: #fff;
+    }
+    .q-feedback {
+        margin-top: 11px;
+        font-size: 13.5px;
+        font-weight: 500;
+    }
+    .q-feedback.ok {
+        color: #2f8f65;
+    }
+    .q-feedback.bad {
+        color: #c94541;
+    }
+    .q-feedback[hidden] {
+        display: none;
+    }
+
+    /* SECTION: short answer & essay */
+    .text-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .text-question {
+        font-size: 16px;
+        font-weight: 500;
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+    .answer-box {
+        width: 100%;
+        min-height: 112px;
+        padding: 12px 14px;
+        border: 1px solid #dfe6ef;
+        border-radius: 8px;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #333;
+        background: #fbfdff;
+        resize: vertical;
+        outline: none;
+    }
+    .answer-box:focus {
+        border-color: #4a90e2;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.12);
+    }
+    .answer-box::placeholder {
+        color: #a9b4c2;
+    }
+    .text-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 12px;
+        margin-top: 12px;
+    }
+    .text-tip {
+        font-size: 12.5px;
+        color: #93a0b0;
+    }
+    .ref-answer {
+        margin-top: 14px;
+        padding: 14px 16px;
+        background: #f0f7ff;
+        border-left: 3px solid #4a90e2;
+        border-radius: 8px;
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: #3a4a5e;
+    }
+    .ref-answer[hidden] {
+        display: none;
+    }
+    .ref-answer .ref-title {
+        font-weight: 600;
+        color: #357abd;
+        margin-bottom: 6px;
+    }
+    .ref-answer p + p {
+        margin-top: 10px;
+    }
+
+    /* SECTION: footer */
+    .page-note {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 13px;
+        color: #7b8ba1;
+        line-height: 1.8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .page-footer {
+        text-align: center;
+        color: #9aa7b6;
+        font-size: 12.5px;
+        margin-top: 28px;
+        padding: 8px 0 4px;
+    }
+
+    /* SECTION: responsive */
+    @media (max-width: 640px) {
+        body {
+            padding: 12px;
+        }
+        .page-header {
+            padding: 20px 16px;
+        }
+        .page-header h1 {
+            font-size: 21px;
+        }
+        .bar-inner {
+            padding: 10px 12px;
+        }
+        .q-card, .text-card {
+            padding: 15px;
+        }
+        .q-text, .text-question {
+            font-size: 15.5px;
+        }
+        .option {
+            font-size: 15px;
+            padding: 10px 11px;
+        }
+        .answer-box {
+            font-size: 16px;
+        }
+        .btn-ghost {
+            min-height: 44px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- SECTION: header -->
+<div class="container">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← 返回课程首页</a>
+        <h1>心理健康教育 · 期末复习</h1>
+        <p class="subtitle">期末复习题 · 单项选择 12 题 · 简答 2 题 · 论述 1 题</p>
+        <div class="exam-meta">
+            <span>📅 2026年1月10日（周日）13:30–15:00</span>
+            <span>📍 教学楼 301 教室</span>
+            <span>📝 笔试（闭卷）</span>
+        </div>
+    </header>
+
+    <!-- SECTION: progress -->
+    <div class="sticky-bar">
+        <div class="bar-inner container">
+            <div class="stats">
+                <span>已答 <strong id="answeredCount">0</strong>/12</span>
+                <span>答对 <strong id="correctCount">0</strong></span>
+                <span id="scoreText">正确率 —</span>
+            </div>
+            <div class="bar-actions">
+                <button type="button" class="btn-ghost" id="toggleAllBtn">显示全部答案</button>
+                <button type="button" class="btn-ghost" id="resetBtn">重做</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: choice -->
+    <section class="section-block">
+        <h2><span class="section-num">一</span>选择题<span class="sec-count">共 12 题</span></h2>
+        <div id="choiceList"></div>
+    </section>
+
+    <!-- SECTION: short answer -->
+    <section class="section-block">
+        <h2><span class="section-num">二</span>简答题<span class="sec-count">共 2 题</span></h2>
+
+        <article class="text-card" data-note="short1">
+            <p class="text-question">1．生活里难免会遇到不顺心的事，请说说遇到挫折的时候，你一般会怎么调整自己？</p>
+            <textarea class="answer-box" rows="5" placeholder="在这里写下你的答题思路…"></textarea>
+            <div class="text-actions">
+                <button type="button" class="btn-ghost ref-toggle" aria-expanded="false">查看参考答案</button>
+                <span class="text-tip">作答内容会自动保存在本机浏览器中</span>
+            </div>
+            <div class="ref-answer" hidden>
+                <div class="ref-title">参考答案</div>
+                <p>遇到挫折时，我首先接纳当下失落、沮丧的感受，不急于否定自己，这符合 ABC 合理情绪理论：决定我们情绪的不是挫折这件事本身，而是我们对这件事的看法。</p>
+                <p>我会尽量避免“一次失败就全盘否定自己”的极端想法，换一个更客观的角度看待问题。之后我会用 STOP 技术先稳住自己：暂停冲动反应、深呼吸、观察当下感受、选择合适行动。如果情绪比较沉重，我会通过散步、听音乐转移注意力，给情绪缓冲空间；可以解决的问题就分步规划、慢慢处理，暂时无法改变的事情，就学会接纳现实，降低不合理期待，避免持续内耗。</p>
+            </div>
+        </article>
+
+        <article class="text-card" data-note="short2">
+            <p class="text-question">2．当你察觉到自己长期压力大时，你会通过哪些方式维护自己的心理健康？</p>
+            <textarea class="answer-box" rows="5" placeholder="在这里写下你的答题思路…"></textarea>
+            <div class="text-actions">
+                <button type="button" class="btn-ghost ref-toggle" aria-expanded="false">查看参考答案</button>
+                <span class="text-tip">作答内容会自动保存在本机浏览器中</span>
+            </div>
+            <div class="ref-answer" hidden>
+                <div class="ref-title">参考答案</div>
+                <p>当长期压力堆积、情绪压抑时，我会运用自我关怀理论来调整状态。自我关怀理论主张，对待自己要像对待好朋友一样，停止严苛的自我批判，正视痛苦感受，明白遇到压力、心情难受是普通人都会有的共同体验，不是自己脆弱或者不够好。</p>
+                <p>我会留出专属的放松时间，做能让自己获得愉悦感的活动，比如户外运动、培养爱好，借助身体活动释放压力；同时建立稳定的社会支持，主动和信任的人倾诉，依托社会支持系统理论，借助他人的理解和陪伴分担心理负荷；坚持规律作息，照顾好身体，因为身心是相互影响的，良好的身体状态也能提升情绪耐受度，防止压抑的情绪不断累积，发展成更严重的心理困扰。</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- SECTION: essay -->
+    <section class="section-block">
+        <h2><span class="section-num">三</span>论述题<span class="sec-count">共 1 题</span></h2>
+
+        <article class="text-card" data-note="essay1">
+            <p class="text-question">同样一件烦心事，有的人很快平复，有的人长时间陷在负面情绪里走不出来。结合情绪调节的内涵，谈谈情绪调节可以在哪些环节介入，以及日常生活中可以使用哪些有效的调节策略？</p>
+            <textarea class="answer-box" rows="7" placeholder="在这里写下你的答题思路…"></textarea>
+            <div class="text-actions">
+                <button type="button" class="btn-ghost ref-toggle" aria-expanded="false">查看参考答案</button>
+                <span class="text-tip">作答内容会自动保存在本机浏览器中</span>
+            </div>
+            <div class="ref-answer" hidden>
+                <div class="ref-title">参考答案</div>
+                <p>情绪调节是个体管理和改变自己或他人情绪的过程，通过一定策略和机制，使情绪在生理活动、主观体验、表情行为上发生相应变化。情绪调节不只是压抑负面情绪，还包含削弱、维持、增强情绪等多种情况，目标是让情绪保持在适度的唤醒水平。从调节内容上，情绪调节分为三个方面：第一是具体情绪的调节，既调节愤怒、悲伤等负性情绪，也调节过度兴奋、狂喜这类正性情绪；第二是唤醒水平的调节，过高的情绪唤醒需要降低，而情绪淡漠、活力不足时，则需要提升唤醒水平；第三是情绪成分的调节，对情绪的生理反应、主观体验、外部表情行为进行调节，同时也会调节伴随情绪产生的认知活动与行为反应。</p>
+                <p>情绪调节的基本过程分为四类：生理调节、情绪体验调节、行为调节、认知调节、人际调节。生理调节是通过呼吸、放松等方式改变心率、交感唤醒水平；情绪体验调节，是觉察感受，对过强的情绪体验进行调整；行为调节，是调控表情、动作，选择合适的情绪表达方式；认知调节，是改变对事件的解释与评价，从根源改变情绪；人际调节，依靠他人、社会关系来疏导情绪，是重要的外部调节资源。</p>
+                <p>在日常生活中实现良好情绪调节，首先要学会识别自身情绪与生理信号，优先通过调整认知评价、选择合适环境减少强烈情绪刺激；其次可以配合生理放松、行为调整；同时善用人际调节，向信任的人倾诉。</p>
+                <p>情绪调节不是要消灭情绪，适度的情绪感受是正常的，调节的核心是把情绪控制在适宜强度，保证情绪发挥正常的功能。</p>
+            </div>
+        </article>
+    </section>
+
+    <!-- SECTION: page note -->
+    <div class="page-note">
+        以上答案仅供参考，每位学员可根据自己的实际生活经历写出自己的真实感受，要回答出相对应的心理学要点。
+    </div>
+
+    <div class="page-footer">祝考试顺利！</div>
+</div>
+
+<!-- SECTION: scripts -->
+<script>
+(function () {
+    var QUESTIONS = [
+        {
+            n: 1,
+            text: '当压力大、心里烦躁时，下列哪种调节方式更合适？',
+            options: {
+                A: '长时间闷在房间里不与人交流',
+                B: '适度出门散步、呼吸新鲜空气',
+                C: '靠抽烟喝酒缓解烦躁',
+                D: '把火气发泄在家人身上'
+            },
+            answer: 'B'
+        },
+        {
+            n: 2,
+            text: '下列哪一项属于健康的情绪表达方式？',
+            options: {
+                A: '心里委屈也一直憋着，绝不表达',
+                B: '平静说出自己的感受，不指责别人',
+                C: '一生气就摔东西',
+                D: '用冷暴力惩罚对方'
+            },
+            answer: 'B'
+        },
+        {
+            n: 3,
+            text: '关于自我接纳，说法正确的是',
+            options: {
+                A: '一定要做到样样优秀，才值得被认可',
+                B: '允许自己有缺点，接纳不完美的自己',
+                C: '只要做错一件事，自己就是很差的人',
+                D: '拿自己的短处和别人的长处反复比较'
+            },
+            answer: 'B'
+        },
+        {
+            n: 4,
+            text: '长期情绪低落、开心不起来，持续很久无法自行缓解，应该',
+            options: {
+                A: '硬扛着，觉得忍一忍就过去了',
+                B: '及时寻求心理专业人员帮助',
+                C: '每天大量喝酒麻痹自己',
+                D: '告诉自己想太多，不用管'
+            },
+            answer: 'B'
+        },
+        {
+            n: 5,
+            text: '和朋友意见不一致发生争执时，恰当的做法是',
+            options: {
+                A: '一定要说服对方，争赢为止',
+                B: '尊重差异，好好沟通，求同存异',
+                C: '直接拉黑、断绝来往',
+                D: '到处和别人吐槽这个朋友'
+            },
+            answer: 'B'
+        },
+        {
+            n: 6,
+            text: '下列哪一个属于不合理的想法，容易带来负面情绪？',
+            options: {
+                A: '这件事失败了，只是这次没做好',
+                B: '一次失败，就代表我一辈子都不行',
+                C: '事情有好有坏，不一定全部如意',
+                D: '尽力就好，结果顺其自然'
+            },
+            answer: 'B'
+        },
+        {
+            n: 7,
+            text: '失眠时，下面哪种做法更有利于调整？',
+            options: {
+                A: '强迫自己快点睡着，越睡不着越焦虑',
+                B: '躺在床上反复回想烦心事',
+                C: '起身做安静放松的事，有困意再上床',
+                D: '自行大量服用安眠药'
+            },
+            answer: 'C'
+        },
+        {
+            n: 8,
+            text: '当别人夸奖你的时候，健康的心态是',
+            options: {
+                A: '觉得对方在讽刺自己，直接否定',
+                B: '大方道谢，坦然接受肯定',
+                C: '不停贬低自己，证明自己不配',
+                D: '立刻反过来拼命夸奖对方'
+            },
+            answer: 'B'
+        },
+        {
+            n: 9,
+            text: '面对生活里无法改变的事情，合适的心态是',
+            options: {
+                A: '一直纠结、抱怨，不肯接受',
+                B: '接纳现实，把精力放在能改变的部分',
+                C: '逃避，假装这件事不存在',
+                D: '迁怒身边其他人'
+            },
+            answer: 'B'
+        },
+        {
+            n: 10,
+            text: '下面哪一项有助于建立稳定良好的心态？',
+            options: {
+                A: '作息规律，保持适度运动',
+                B: '白天睡觉，通宵玩手机',
+                C: '很少活动，整日躺着胡思乱想',
+                D: '饮食不规律，暴饮暴食'
+            },
+            answer: 'A'
+        },
+        {
+            n: 11,
+            text: '发现身边人情绪低落，你不应该',
+            options: {
+                A: '陪伴倾听，陪伴对方',
+                B: '随意评价：这点小事有什么难过的',
+                C: '鼓励对方必要时寻求帮助',
+                D: '安静陪着，不急于说教'
+            },
+            answer: 'B'
+        },
+        {
+            n: 12,
+            text: '关于期待，说法健康的是',
+            options: {
+                A: '要求别人必须按照我的想法做事',
+                B: '每个人都有自己的想法，不对他人过度期待',
+                C: '别人没有满足我，就是针对我',
+                D: '把自己全部的快乐寄托在别人身上'
+            },
+            answer: 'B'
+        }
+    ];
+
+    var STORAGE_KEY = 'mental-health-final-review-v1';
+    var state = { answers: {}, notes: {}, revealed: false };
+
+    function loadState() {
+        try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+                if (data.answers && typeof data.answers === 'object') state.answers = data.answers;
+                if (data.notes && typeof data.notes === 'object') state.notes = data.notes;
+                state.revealed = !!data.revealed;
+            }
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    function saveState() {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    /* SECTION: render choice cards */
+    function buildChoices() {
+        var list = document.getElementById('choiceList');
+        list.textContent = '';
+        QUESTIONS.forEach(function (q) {
+            var card = document.createElement('article');
+            card.className = 'q-card';
+            card.dataset.q = String(q.n);
+
+            var head = document.createElement('div');
+            head.className = 'q-head';
+
+            var num = document.createElement('span');
+            num.className = 'q-num';
+            num.textContent = String(q.n);
+
+            var stem = document.createElement('p');
+            stem.className = 'q-text';
+            stem.textContent = q.text;
+
+            head.appendChild(num);
+            head.appendChild(stem);
+
+            var options = document.createElement('div');
+            options.className = 'options';
+
+            Object.keys(q.options).forEach(function (letter) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option';
+                btn.dataset.letter = letter;
+                btn.dataset.correct = letter === q.answer ? 'true' : 'false';
+
+                var badge = document.createElement('span');
+                badge.className = 'opt-letter';
+                badge.textContent = letter;
+
+                var label = document.createElement('span');
+                label.className = 'opt-text';
+                label.textContent = q.options[letter];
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', function () {
+                    choose(q.n, letter);
+                });
+                options.appendChild(btn);
+            });
+
+            var feedback = document.createElement('p');
+            feedback.className = 'q-feedback';
+            feedback.hidden = true;
+
+            card.appendChild(head);
+            card.appendChild(options);
+            card.appendChild(feedback);
+            list.appendChild(card);
+        });
+    }
+
+    /* SECTION: answer logic */
+    function choose(number, letter) {
+        if (state.answers[number]) return;
+        state.answers[number] = letter;
+        saveState();
+        refreshChoices();
+        updateStats();
+    }
+
+    function refreshChoices() {
+        var cards = document.querySelectorAll('#choiceList .q-card');
+        cards.forEach(function (card) {
+            var number = Number(card.dataset.q);
+            var q = QUESTIONS[number - 1];
+            var chosen = state.answers[number];
+
+            card.classList.remove('is-correct', 'is-wrong');
+            card.classList.toggle('answer-shown', state.revealed);
+
+            var buttons = card.querySelectorAll('.option');
+            buttons.forEach(function (btn) {
+                btn.classList.remove('correct', 'wrong');
+                btn.disabled = !!chosen;
+                if (!chosen) return;
+                if (btn.dataset.letter === q.answer) btn.classList.add('correct');
+                if (btn.dataset.letter === chosen && chosen !== q.answer) btn.classList.add('wrong');
+            });
+
+            var feedback = card.querySelector('.q-feedback');
+            if (!chosen) {
+                feedback.hidden = true;
+                feedback.className = 'q-feedback';
+                feedback.textContent = '';
+                return;
+            }
+            var ok = chosen === q.answer;
+            card.classList.add(ok ? 'is-correct' : 'is-wrong');
+            feedback.hidden = false;
+            feedback.className = 'q-feedback ' + (ok ? 'ok' : 'bad');
+            feedback.textContent = ok
+                ? '回答正确'
+                : '回答错误，正确答案是 ' + q.answer + '。';
+        });
+    }
+
+    function updateStats() {
+        var answered = 0;
+        var correct = 0;
+        QUESTIONS.forEach(function (q) {
+            var picked = state.answers[q.n];
+            if (!picked) return;
+            answered += 1;
+            if (picked === q.answer) correct += 1;
+        });
+        document.getElementById('answeredCount').textContent = String(answered);
+        document.getElementById('correctCount').textContent = String(correct);
+        var rate = answered > 0 ? Math.round((correct / answered) * 100) + '%' : '—';
+        document.getElementById('scoreText').textContent = '正确率 ' + rate;
+    }
+
+    /* SECTION: toolbar actions */
+    function refreshToolbar() {
+        var btn = document.getElementById('toggleAllBtn');
+        btn.textContent = state.revealed ? '隐藏答案' : '显示全部答案';
+        btn.classList.toggle('active', state.revealed);
+        btn.setAttribute('aria-pressed', state.revealed ? 'true' : 'false');
+    }
+
+    document.getElementById('toggleAllBtn').addEventListener('click', function () {
+        state.revealed = !state.revealed;
+        saveState();
+        refreshToolbar();
+        refreshChoices();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+        var hasContent = Object.keys(state.answers).length > 0 || Object.keys(state.notes).length > 0;
+        if (hasContent && !window.confirm('确定要清空所有作答内容并重新开始吗？')) return;
+        state.answers = {};
+        state.notes = {};
+        saveState();
+        refreshChoices();
+        updateStats();
+        document.querySelectorAll('.text-card .answer-box').forEach(function (box) {
+            box.value = '';
+        });
+    });
+
+    /* SECTION: notes & reference answers */
+    function initTextCards() {
+        document.querySelectorAll('.text-card').forEach(function (card) {
+            var key = card.dataset.note;
+            var box = card.querySelector('.answer-box');
+            var toggle = card.querySelector('.ref-toggle');
+            var ref = card.querySelector('.ref-answer');
+
+            if (state.notes[key]) box.value = state.notes[key];
+            box.addEventListener('input', function () {
+                state.notes[key] = box.value;
+                saveState();
+            });
+
+            toggle.addEventListener('click', function () {
+                var willShow = ref.hidden;
+                ref.hidden = !willShow;
+                toggle.textContent = willShow ? '收起参考答案' : '查看参考答案';
+                toggle.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+                toggle.classList.toggle('active', willShow);
+            });
+        });
+    }
+
+    /* SECTION: init */
+    loadState();
+    buildChoices();
+    refreshChoices();
+    refreshToolbar();
+    updateStats();
+    initTextCards();
+})();
+</script>
+</body>
+</html>

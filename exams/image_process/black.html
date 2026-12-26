@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>题库筹备中 · 敬请期待</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* SECTION: background decoration */
+    .bg-deco {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(2px);
+        pointer-events: none;
+        z-index: 0;
+    }
+    .bg-deco.one {
+        width: 320px;
+        height: 320px;
+        top: -120px;
+        right: -90px;
+        background: radial-gradient(circle at 30% 30%, rgba(74, 144, 226, 0.18), rgba(74, 144, 226, 0) 70%);
+    }
+    .bg-deco.two {
+        width: 360px;
+        height: 360px;
+        bottom: -150px;
+        left: -110px;
+        background: radial-gradient(circle at 60% 40%, rgba(111, 177, 245, 0.16), rgba(111, 177, 245, 0) 70%);
+    }
+
+    /* SECTION: page */
+    .container {
+        width: 100%;
+        max-width: 560px;
+        position: relative;
+        z-index: 1;
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: #4a90e2;
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 2px;
+        margin-bottom: 12px;
+    }
+    .back-link:hover {
+        color: #357abd;
+        text-decoration: underline;
+    }
+    .placeholder-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 40px 28px 34px;
+        box-shadow: 0 8px 30px rgba(74, 144, 226, 0.1);
+        text-align: center;
+    }
+
+    /* SECTION: animated badge */
+    .badge {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        margin: 0 auto 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .badge-core {
+        width: 108px;
+        height: 108px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #eaf3ff, #d6e8ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        box-shadow: inset 0 -4px 10px rgba(74, 144, 226, 0.12);
+        animation: float 3.2s ease-in-out infinite;
+    }
+    .badge-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid rgba(74, 144, 226, 0.35);
+        animation: ring-pulse 2.8s ease-out infinite;
+    }
+    .badge-ring.delay {
+        animation-delay: 1.4s;
+    }
+
+    /* SECTION: text */
+    .pill {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: #eaf3ff;
+        color: #357abd;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+    h1 {
+        font-size: 25px;
+        color: #2c3e50;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+    .subtitle {
+        font-size: 17px;
+        color: #4a90e2;
+        font-weight: 500;
+        margin-bottom: 16px;
+    }
+    .subtitle .dots i {
+        font-style: normal;
+        animation: dot-blink 1.6s infinite;
+        opacity: 0.25;
+    }
+    .subtitle .dots i:nth-child(2) { animation-delay: 0.2s; }
+    .subtitle .dots i:nth-child(3) { animation-delay: 0.4s; }
+    .subtitle .dots i:nth-child(4) { animation-delay: 0.6s; }
+    .desc {
+        font-size: 14px;
+        color: #7b8ba1;
+        line-height: 1.8;
+        margin-bottom: 26px;
+    }
+
+    /* SECTION: progress */
+    .progress-wrap {
+        max-width: 380px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: #6b7c93;
+        margin-bottom: 8px;
+    }
+    .progress-label strong {
+        color: #4a90e2;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+        height: 12px;
+        background: #e9f0f9;
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+    }
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #4a90e2, #6fb1f5);
+        position: relative;
+        transition: width 0.12s linear;
+        overflow: hidden;
+    }
+    .progress-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0) 70%);
+        background-size: 200% 100%;
+        animation: shine 1.8s linear infinite;
+    }
+    .progress-foot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #a3afbd;
+        margin-top: 8px;
+    }
+
+    /* SECTION: footer */
+    .page-footer {
+        text-align: center;
+        color: #9aa7b6;
+        font-size: 12.5px;
+        margin-top: 18px;
+    }
+
+    /* SECTION: animations */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+    @keyframes ring-pulse {
+        0% { transform: scale(1); opacity: 0.55; }
+        100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes dot-blink {
+        0%, 100% { opacity: 0.25; }
+        40% { opacity: 1; }
+    }
+    @keyframes shine {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* SECTION: responsive */
+    @media (max-width: 480px) {
+        body {
+            padding: 14px;
+        }
+        .placeholder-card {
+            padding: 32px 20px 28px;
+        }
+        h1 {
+            font-size: 22px;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .badge-core,
+        .badge-ring,
+        .subtitle .dots i,
+        .progress-fill::after {
+            animation: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- SECTION: background decoration -->
+<div class="bg-deco one"></div>
+<div class="bg-deco two"></div>
+
+<!-- SECTION: page -->
+<div class="container">
+    <a class="back-link" href="index.html">← 返回课程首页</a>
+    <main class="placeholder-card">
+        <div class="badge">
+            <span class="badge-ring"></span>
+            <span class="badge-ring delay"></span>
+            <div class="badge-core">📚</div>
+        </div>
+
+        <span class="pill">COMING SOON</span>
+        <h1>题库正在筹备中</h1>
+        <p class="subtitle">敬请期待<span class="dots"><i>。</i><i>。</i><i>。</i><i>。</i></span></p>
+        <p class="desc">该课程的复习题库正在整理中，<br>更多题目即将上线，请耐心等待。</p>
+
+        <div class="progress-wrap">
+            <div class="progress-label">
+                <span>题库筹备进度</span>
+                <strong id="progressPct">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-foot">
+                <span>正在整理题目</span>
+                <span>即将上线</span>
+            </div>
+        </div>
+    </main>
+    <div class="page-footer">先去看看其他已上线的复习页面吧</div>
+</div>
+
+<!-- SECTION: scripts -->
+<script>
+(function () {
+    var fill = document.getElementById('progressFill');
+    var pct = document.getElementById('progressPct');
+    var value = 0;
+
+    /* 循环前进的筹备进度演示，0% 到 99% 后重新开始 */
+    window.setInterval(function () {
+        value += 1;
+        if (value > 99) value = 0;
+        fill.style.width = value + '%';
+        pct.textContent = value + '%';
+    }, 70);
+})();
+</script>
+</body>
+</html>

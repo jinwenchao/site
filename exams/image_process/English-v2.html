@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学英语（三） · 期末复习</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+    }
+    button, textarea {
+        font-family: inherit;
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* SECTION: header */
+    .page-header {
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        color: #fff;
+        border-radius: 12px;
+        padding: 26px 24px 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 4px 0;
+        margin-bottom: 10px;
+    }
+    .back-link:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+    .page-header h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+        font-size: 14px;
+        opacity: 0.92;
+    }
+    .exam-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    /* SECTION: progress bar */
+    .sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #e5ebf3;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(74, 144, 226, 0.08);
+        margin-bottom: 24px;
+        backdrop-filter: blur(6px);
+    }
+    .bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding: 10px 16px;
+    }
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 18px;
+        font-size: 14px;
+        color: #555;
+    }
+    .stats strong {
+        color: #4a90e2;
+        font-size: 16px;
+    }
+    .bar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .btn-ghost {
+        padding: 8px 14px;
+        min-height: 38px;
+        border: 1px solid #cddff5;
+        background: #fff;
+        color: #357abd;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+        background: #f0f7ff;
+        border-color: #4a90e2;
+    }
+
+    /* SECTION: section headings */
+    .section-block {
+        margin-bottom: 28px;
+    }
+    .section-block > h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        color: #2c3e50;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+    }
+    .section-block > h2 .sec-title {
+        min-width: 0;
+    }
+    .section-block > h2 .sec-count {
+        font-size: 13px;
+        font-weight: 400;
+        color: #7b8ba1;
+    }
+    .section-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #4a90e2;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        flex: 0 0 auto;
+    }
+    .section-desc {
+        font-size: 13.5px;
+        color: #7b8ba1;
+        margin: 0 0 14px 40px;
+    }
+
+    /* SECTION: choice cards */
+    .q-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .q-card.answered {
+        border-left-color: #7fb3ee;
+    }
+    .q-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    .q-num {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eaf3ff;
+        color: #357abd;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    .q-body {
+        min-width: 0;
+    }
+    .q-line {
+        font-size: 15.5px;
+        font-weight: 500;
+        color: #2c3e50;
+        line-height: 1.75;
+    }
+    .q-line + .q-line {
+        margin-top: 2px;
+    }
+    .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 12px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: #444;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .option:hover {
+        border-color: #4a90e2;
+        background: #f7fbff;
+    }
+    .option.selected {
+        border-color: #4a90e2;
+        background: #eaf3ff;
+        color: #2a5f9e;
+    }
+    .opt-letter {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: #f0f4f9;
+        color: #5b6b80;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-top: 1px;
+    }
+    .option.selected .opt-letter {
+        background: #4a90e2;
+        color: #fff;
+    }
+    .opt-text {
+        min-width: 0;
+    }
+
+    /* SECTION: translation & writing */
+    .text-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .text-card.filled {
+        border-left-color: #7fb3ee;
+    }
+    .en-sentence {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .en-sentence .q-text {
+        font-family: Georgia, "Times New Roman", "Songti SC", serif;
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: #2c3e50;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+    .answer-box {
+        width: 100%;
+        min-height: 62px;
+        padding: 10px 13px;
+        border: 1px solid #dfe6ef;
+        border-radius: 8px;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #333;
+        background: #fbfdff;
+        resize: vertical;
+        outline: none;
+    }
+    .answer-box.tall {
+        min-height: 200px;
+    }
+    .answer-box:focus {
+        border-color: #4a90e2;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.12);
+    }
+    .answer-box::placeholder {
+        color: #a9b4c2;
+    }
+    .write-prompt {
+        font-size: 15.5px;
+        color: #2c3e50;
+        line-height: 1.75;
+        margin-bottom: 4px;
+    }
+    .write-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: #357abd;
+        margin: 8px 0 12px 0;
+    }
+    .word-count {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #7b8ba1;
+        text-align: right;
+    }
+    .word-count strong {
+        color: #4a90e2;
+    }
+
+
+    /* SECTION: answer reveal */
+    .option.correct {
+        border-color: #3aa876;
+        background: #edf9f3;
+        color: #1e6b4b;
+    }
+    .option.correct .opt-letter {
+        background: #3aa876;
+        color: #fff;
+    }
+    .option.wrong {
+        border-color: #e05b57;
+        background: #fdf1f0;
+        color: #b03a37;
+    }
+    .option.wrong .opt-letter {
+        background: #e05b57;
+        color: #fff;
+    }
+    .reveal-row {
+        margin-top: 12px;
+    }
+    .reveal-btn {
+        min-height: 38px;
+    }
+    .explain-panel {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #f0f7ff;
+        border-left: 3px solid #4a90e2;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.85;
+        color: #3a4a5e;
+    }
+    .explain-panel[hidden] {
+        display: none;
+    }
+    .explain-head {
+        font-weight: 600;
+        color: #2f8f65;
+        margin-bottom: 3px;
+    }
+    .text-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 12px;
+        margin-top: 10px;
+    }
+    .text-tip {
+        font-size: 12.5px;
+        color: #93a0b0;
+    }
+    .ref-answer {
+        margin-top: 12px;
+        padding: 12px 15px;
+        background: #f0f7ff;
+        border-left: 3px solid #4a90e2;
+        border-radius: 8px;
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: #3a4a5e;
+    }
+    .ref-answer[hidden] {
+        display: none;
+    }
+    .ref-answer .ref-title {
+        font-weight: 600;
+        color: #357abd;
+        margin-bottom: 4px;
+    }
+    .ref-answer p + p {
+        margin-top: 6px;
+    }
+    .ref-explain {
+        color: #62748a;
+        font-size: 14px;
+    }
+
+    /* SECTION: page note */
+    .page-note {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 13px;
+        color: #7b8ba1;
+        line-height: 1.8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .page-footer {
+        text-align: center;
+        color: #9aa7b6;
+        font-size: 12.5px;
+        margin-top: 28px;
+        padding: 8px 0 4px;
+    }
+
+    /* SECTION: responsive */
+    @media (max-width: 640px) {
+        body {
+            padding: 12px;
+        }
+        .page-header {
+            padding: 20px 16px;
+        }
+        .page-header h1 {
+            font-size: 21px;
+        }
+        .bar-inner {
+            padding: 10px 12px;
+        }
+        .q-card, .text-card {
+            padding: 14px;
+        }
+        .options {
+            grid-template-columns: 1fr;
+        }
+        .section-desc {
+            margin-left: 0;
+        }
+        .answer-box {
+            font-size: 16px;
+        }
+        .btn-ghost {
+            min-height: 44px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- SECTION: header -->
+<div class="container">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← 返回课程首页</a>
+        <h1>大学英语 · 期末复习</h1>
+        <p class="subtitle">复习题 · 单项选择 30 题 · 句子翻译 15 题 · 写作 1 篇</p>
+        <div class="exam-meta">
+            <span>📅 2026年1月10日（周三）16:00–17:00</span>
+            <span>📍 教学楼 301 教室</span>
+            <span>📝 笔试（闭卷）</span>
+        </div>
+    </header>
+
+    <!-- SECTION: progress -->
+    <div class="sticky-bar">
+        <div class="bar-inner container">
+            <div class="stats">
+                <span>已选 <strong id="answeredCount">0</strong>/30</span>
+                <span>已核对 <strong id="checkedCount">0</strong></span>
+                <span>答对 <strong id="correctCount">0</strong></span>
+                <span>已译 <strong id="translatedCount">0</strong>/15</span>
+                <span>作文 <strong id="essayWords">0</strong> 词</span>
+            </div>
+            <div class="bar-actions">
+                <button type="button" class="btn-ghost" id="toggleAllBtn" aria-pressed="false">显示全部答案</button>
+                <button type="button" class="btn-ghost" id="resetBtn">清空重做</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: choice -->
+    <section class="section-block">
+        <h2><span class="section-num">I</span><span class="sec-title">从下面给出的四个选项中选择最恰当的答案</span><span class="sec-count">共 30 题（30%）</span></h2>
+        <p class="section-desc">点击选项标记你的答案，再点一次可取消；答完后点击每题下方的「查看答案与解析」核对，也可用顶部的「显示全部答案」。</p>
+        <div id="choiceList"></div>
+    </section>
+
+    <!-- SECTION: translation -->
+    <section class="section-block">
+        <h2><span class="section-num">II</span><span class="sec-title">将下列句子翻译成汉语</span><span class="sec-count">共 15 题（40%）</span></h2>
+        <p class="section-desc">在每题下方写出你的译文，写完可点「查看答案与解析」核对；内容会自动保存在本机浏览器中。</p>
+        <div id="translationList"></div>
+    </section>
+
+    <!-- SECTION: writing -->
+    <section class="section-block">
+        <h2><span class="section-num">III</span><span class="sec-title">写作</span><span class="sec-count">共 1 篇（30%）</span></h2>
+        <article class="text-card" data-note="essay">
+            <p class="write-prompt">请以 “A brief self-introduction” 为题写一篇 60 单词左右的作文。</p>
+            <p class="write-title">A brief self-introduction</p>
+            <textarea class="answer-box tall" id="essayBox" rows="10" placeholder="Write your passage here…"></textarea>
+            <p class="word-count">当前 <strong id="essayCount">0</strong> 词 / 目标约 60 词</p>
+        </article>
+    </section>
+
+    <!-- SECTION: page note -->
+    <div class="page-note">
+        本页依据《26秋大学英语复习题 —（学生）》整理，题目与选项保持原顺序。选择题与翻译题的参考答案及解析为便于复习所补充，非官方答案，仅供参考；写作题按原卷要求保留，不附范文。作答内容与查看记录保存在本机浏览器中。
+    </div>
+
+    <div class="page-footer">祝考试顺利！</div>
+</div>
+
+<!-- SECTION: scripts -->
+<script>
+(function () {
+    var QUESTIONS = [
+        {
+            n: 1,
+            lines: ['-Hi, guys. Where are you heading now?', '-Home. We ___ all our money, so we have to walk home.'],
+            options: { a: 'spend', b: 'spent', c: 'have spent', d: 'are spending' },
+            answer: 'c',
+            explain: '现在完成时：钱已经花完，对现在造成的结果是“不得不走着回家”，所以用 have spent。'
+        },
+        {
+            n: 2,
+            lines: ['___ he is reading is very interesting.'],
+            options: { a: 'That', b: 'When', c: 'Whether', d: 'What' },
+            answer: 'd',
+            explain: 'what 引导主语从句，并在从句中作 reading 的宾语，表示“他所读的东西”；that 不充当成分，when / whether 语义不符。'
+        },
+        {
+            n: 3,
+            lines: ['Alan, along with his parents, ___ to London.'],
+            options: { a: 'have moved', b: 'move', c: 'are moving', d: 'has moved' },
+            answer: 'd',
+            explain: '主语是 Alan，along with his parents 只是插入成分，谓语与 Alan 保持一致，用单数 has moved。'
+        },
+        {
+            n: 4,
+            lines: ['___ he flatters me, ___ I like him.'],
+            options: { a: 'The more; the less', b: 'The less; the least', c: 'The most; the least', d: 'The more; the most' },
+            answer: 'a',
+            explain: '“the + 比较级 …, the + 比较级 …” 结构，表示“越……就越……”，即“他越奉承我，我越不喜欢他”。'
+        },
+        {
+            n: 5,
+            lines: ['A smile ___ nothing, but gives much.'],
+            options: { a: 'cost', b: 'costs', c: 'spends', d: 'spend' },
+            answer: 'b',
+            explain: '主语 a smile 是第三人称单数，一般现在时谓语加 -s，用 costs；spend 的主语通常是“人”，表示“花费金钱/时间”。'
+        },
+        {
+            n: 6,
+            lines: ['John helped me write a letter ___ English!'],
+            options: { a: 'with', b: 'of', c: 'in', d: 'by' },
+            answer: 'c',
+            explain: '“in + 语言” 表示“用某种语言”，in English 意为“用英语”。'
+        },
+        {
+            n: 7,
+            lines: ['Nancy enjoyed herself so much ___ she visited her friends in Sydney last year.'],
+            options: { a: 'that', b: 'when', c: 'which', d: 'where' },
+            answer: 'a',
+            explain: 'so … that … 引导结果状语从句，意为“如此……以至于……”。'
+        },
+        {
+            n: 8,
+            lines: ['____ wants to stay in a hotel has to pay their own way.'],
+            options: { a: 'Anyone', b: 'The one', c: 'Whoever', d: 'Who' },
+            answer: 'c',
+            explain: 'whoever 相当于 anyone who，引导主语从句并在从句中作主语；anyone 后缺少关系词，不能直接接谓语。'
+        },
+        {
+            n: 9,
+            lines: ['-The last one ____ pays the meal.', '-Agreed!'],
+            options: { a: 'arrived', b: 'arrives', c: 'arriving', d: 'to arrive' },
+            answer: 'd',
+            explain: '序数词 the last 后常接动词不定式作定语，the last one to arrive 意为“最后一个到的人”。'
+        },
+        {
+            n: 10,
+            lines: ["-What's that noise?", '-Oh, I forgot to tell you. The new machine ___'],
+            options: { a: 'was tested', b: 'will be tested', c: 'has been tested', d: 'is being tested' },
+            answer: 'd',
+            explain: '根据“现在有噪音”可知机器正在被测试，用现在进行时的被动语态 is being tested。'
+        },
+        {
+            n: 11,
+            lines: ["The baby is only one year old, so he can't speak ___ write."],
+            options: { a: 'and', b: 'or', c: 'so', d: 'but' },
+            answer: 'b',
+            explain: '否定句中连接两个并列成分用 or，表示“既不……也不……”。'
+        },
+        {
+            n: 12,
+            lines: ['The notice ___ “No smoking.”'],
+            options: { a: 'say', b: 'says', c: 'said', d: 'saying' },
+            answer: 'b',
+            explain: '告示上写的内容用一般现在时，主语 the notice 为第三人称单数，谓语用 says。'
+        },
+        {
+            n: 13,
+            lines: ['Ten minutes ___ an hour when one is waiting for a phone call.'],
+            options: { a: 'is', b: 'is like', c: 'seem', d: 'are' },
+            answer: 'a',
+            explain: '表示时间、距离、金额的复数名词作主语时视为一个整体，谓语用单数 is。'
+        },
+        {
+            n: 14,
+            lines: ['Mike, you ___ on the phone.'],
+            options: { a: 'is wanted', b: 'want', c: 'are wanting', d: 'are wanted' },
+            answer: 'd',
+            explain: '句意为“迈克，有人打电话找你”，you 与 want 是被动关系，且为现在时，用 are wanted。'
+        },
+        {
+            n: 15,
+            lines: ['He said he ___ thirty years old next year.'],
+            options: { a: 'was', b: 'will be', c: 'is', d: 'would be' },
+            answer: 'd',
+            explain: '主句谓语 said 是过去时，宾语从句表示“从过去看的将来”，用 would be。'
+        },
+        {
+            n: 16,
+            lines: ['By the time we reached the station, the train ___.'],
+            options: { a: 'left', b: 'has left', c: 'was leaving', d: 'had left' },
+            answer: 'd',
+            explain: 'by the time 引导的从句用一般过去时，主句表示“过去的过去”，用过去完成时 had left。'
+        },
+        {
+            n: 17,
+            lines: ['The boy ___ father is a doctor is my classmate.'],
+            options: { a: 'who', b: 'which', c: 'whom', d: 'whose' },
+            answer: 'd',
+            explain: '先行词 the boy 与 father 是所属关系，用关系代词 whose 在定语从句中作定语。'
+        },
+        {
+            n: 18,
+            lines: ['If I ___ you, I would accept the offer.'],
+            options: { a: 'am', b: 'be', c: 'was', d: 'were' },
+            answer: 'd',
+            explain: '与现在事实相反的虚拟语气，if 从句中 be 动词一律用 were。'
+        },
+        {
+            n: 19,
+            lines: ['Hardly ___ home when it began to rain.'],
+            options: { a: 'I had got', b: 'had I got', c: 'I got', d: 'did I get' },
+            answer: 'b',
+            explain: '否定副词 hardly 位于句首时，主句要用部分倒装：had I got；hardly … when … 意为“一……就……”。'
+        },
+        {
+            n: 20,
+            lines: ['The teacher said that the earth ___ round the sun.'],
+            options: { a: 'moved', b: 'had moved', c: 'moves', d: 'would move' },
+            answer: 'c',
+            explain: '宾语从句陈述的是客观真理，即使主句是过去时，从句仍用一般现在时 moves。'
+        },
+        {
+            n: 21,
+            lines: ['It was last Sunday ___ we visited the museum.'],
+            options: { a: 'that', b: 'which', c: 'when', d: 'on which' },
+            answer: 'a',
+            explain: '这是强调句型 It was … that …，强调时间状语 last Sunday；去掉 It was … that 后句子仍完整。'
+        },
+        {
+            n: 22,
+            lines: ['We are looking forward to ___ you again.'],
+            options: { a: 'see', b: 'saw', c: 'seeing', d: 'be seen' },
+            answer: 'c',
+            explain: 'look forward to 中的 to 是介词，后接动名词 seeing。'
+        },
+        {
+            n: 23,
+            lines: ['Neither the students nor the teacher ___ the answer.'],
+            options: { a: 'know', b: 'knows', c: 'are knowing', d: 'have known' },
+            answer: 'b',
+            explain: 'neither … nor … 连接主语时遵循就近原则，谓语与较近的 the teacher 一致，用 knows。'
+        },
+        {
+            n: 24,
+            lines: ['This question is not ___ difficult as that one.'],
+            options: { a: 'so', b: 'such', c: 'too', d: 'very' },
+            answer: 'a',
+            explain: 'not so … as … 表示“不如……那样……”，与 not as … as … 同义。'
+        },
+        {
+            n: 25,
+            lines: ['I wonder ___ he will come to the meeting.'],
+            options: { a: 'whether', b: 'that', c: 'what', d: 'which' },
+            answer: 'a',
+            explain: 'wonder 表示“想知道”，后接 whether 引导的宾语从句，意为“是否”。'
+        },
+        {
+            n: 26,
+            lines: ["He ___ have finished the work, for he is playing outside now."],
+            options: { a: "mustn't", b: "shouldn't", c: "can't", d: "needn't" },
+            answer: 'c',
+            explain: 'can’t have done 表示对过去的否定推测，意为“不可能已经……”；mustn’t 表示“禁止”。'
+        },
+        {
+            n: 27,
+            lines: ['___ from the top of the hill, the city looks beautiful.'],
+            options: { a: 'Seen', b: 'Seeing', c: 'To see', d: 'Having seen' },
+            answer: 'a',
+            explain: 'the city 与 see 是被动关系，用过去分词 Seen 作状语，意为“从山顶看，这座城市很美”。'
+        },
+        {
+            n: 28,
+            lines: ['I have two dictionaries; one is English-Chinese and ___ is English-English.'],
+            options: { a: 'another', b: 'the other', c: 'others', d: 'other' },
+            answer: 'b',
+            explain: '两者中的“另一个”用 the other，构成 one … the other … 结构。'
+        },
+        {
+            n: 29,
+            lines: ['___ hard he tries, he never seems to succeed.'],
+            options: { a: 'However', b: 'Whatever', c: 'Whenever', d: 'Wherever' },
+            answer: 'a',
+            explain: 'However + 形容词/副词 + 主语 + 谓语，表示“无论多么……”。'
+        },
+        {
+            n: 30,
+            lines: ["It's high time we ___ to the station."],
+            options: { a: 'go', b: 'will go', c: 'went', d: 'have gone' },
+            answer: 'c',
+            explain: 'It’s high time that … 句型中，从句用一般过去时表示虚拟语气，用 went。'
+        }
+    ];
+
+    var TRANSLATIONS = [
+        {
+            text: 'What doesn’t kill me makes me stronger.',
+            answer: '凡是没能杀死我的，都会让我更强大。',
+            explain: 'what 引导主语从句，意为“……的事/东西”；make sb. + 形容词比较级表示“使某人更……”。'
+        },
+        {
+            text: 'Weak men wait for opportunity, but the strong men make it.',
+            answer: '弱者等待机会，强者创造机会。',
+            explain: 'make it 中的 it 指代 opportunity，此处意为“创造机会”；but 表转折。'
+        },
+        {
+            text: 'Too much exposure to TV programs will do great harm to the eyesight of children.',
+            answer: '过多地接触电视节目会严重损害儿童的视力。',
+            explain: 'too much exposure to 意为“过多接触……”；do great harm to 意为“对……造成很大伤害”。'
+        },
+        {
+            text: 'Jesse opened his eyes. They were filled with tears.',
+            answer: '杰西睁开眼睛，眼中满是泪水。',
+            explain: 'be filled with 意为“充满……”；they 指代 eyes。'
+        },
+        {
+            text: 'If winter comes, can spring be far behind?',
+            answer: '冬天来了，春天还会远吗？',
+            explain: 'if 引导条件状语从句；can … be far behind 用反问语气，意为“……还会远吗”。'
+        },
+        {
+            text: 'What about calling him right away?',
+            answer: '马上给他打电话怎么样？',
+            explain: 'What about + 动名词，表示提出建议；right away 意为“马上”。'
+        },
+        {
+            text: 'I wish to thank you for the incomparable hospitality for which the Chinese people are justly famous throughout the world.',
+            answer: '我要感谢你们无比热情的款待，这种好客正是中国人民在全世界享有盛誉的。',
+            explain: 'for which 引导定语从句修饰 hospitality，介词 for 由 thank sb. for sth. 决定；incomparable 意为“无比的”。'
+        },
+        {
+            text: 'He hated failure. He had conquered it all his life, risen above it, despised it in others.',
+            answer: '他憎恨失败。他一生都在战胜失败、超越失败，并且鄙视他人身上的失败。',
+            explain: '三个并列谓语 had conquered / (had) risen / (had) despised 均为过去完成时；it 都指 failure。'
+        },
+        {
+            text: 'She won’t go away until you promise to help her.',
+            answer: '除非你答应帮她，否则她是不会走的。',
+            explain: 'not … until … 意为“直到……才……”；这里可译成“直到你答应帮她，她才会离开”。'
+        },
+        {
+            text: 'It was morning but the winter sky was dark.',
+            answer: '已是早晨，但冬日的天空依然昏暗。',
+            explain: 'but 表转折；winter 作定语修饰 sky。'
+        },
+        {
+            text: 'A man can be destroyed but not defeated.',
+            answer: '一个人可以被毁灭，但不能被打败。',
+            explain: 'can be destroyed 为被动语态；but 后省略了 can be，完整为 can not be defeated。'
+        },
+        {
+            text: 'As a boy, he was the despair of all his teachers.',
+            answer: '小时候，他是所有老师最头疼的学生。',
+            explain: 'as a boy 意为“小时候”；the despair of sb. 意为“令某人绝望/头疼的人”。'
+        },
+        {
+            text: 'After the banquets, the concerts and the table tennis exhibitors, he went home tiredly.',
+            answer: '在宴会、音乐会和乒乓球表演之后，他疲惫地回家了。',
+            explain: 'after 引导时间状语；tiredly 为方式状语，修饰 went home。'
+        },
+        {
+            text: 'There can be no sunshine without shadow.',
+            answer: '没有阴影，就没有阳光。',
+            explain: 'There can be no … without … 是双重否定结构，表示“没有……就没有……”。'
+        },
+        {
+            text: 'The earth on which we live is shaped a ball.',
+            answer: '我们生活的地球呈球形。',
+            explain: 'on which 引导定语从句修饰 the earth；be shaped (as) a ball 意为“呈球状/被塑成球形”。'
+        }
+    ];
+
+    var STORAGE_KEY = 'college-english-final-review-v1';
+    var state = { answers: {}, notes: {}, revealed: {} };
+
+    function loadState() {
+        try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+                if (data.answers && typeof data.answers === 'object') state.answers = data.answers;
+                if (data.notes && typeof data.notes === 'object') state.notes = data.notes;
+                if (data.revealed && typeof data.revealed === 'object') state.revealed = data.revealed;
+            }
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    function saveState() {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    /* SECTION: render choice cards */
+    function buildChoices() {
+        var list = document.getElementById('choiceList');
+        list.textContent = '';
+        QUESTIONS.forEach(function (q) {
+            var card = document.createElement('article');
+            card.className = 'q-card';
+            card.dataset.q = String(q.n);
+
+            var head = document.createElement('div');
+            head.className = 'q-head';
+
+            var num = document.createElement('span');
+            num.className = 'q-num';
+            num.textContent = String(q.n);
+
+            var body = document.createElement('div');
+            body.className = 'q-body';
+            q.lines.forEach(function (line) {
+                var p = document.createElement('p');
+                p.className = 'q-line';
+                p.textContent = line;
+                body.appendChild(p);
+            });
+
+            head.appendChild(num);
+            head.appendChild(body);
+
+            var options = document.createElement('div');
+            options.className = 'options';
+
+            Object.keys(q.options).forEach(function (letter) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option';
+                btn.dataset.q = String(q.n);
+                btn.dataset.letter = letter;
+
+                var badge = document.createElement('span');
+                badge.className = 'opt-letter';
+                badge.textContent = letter + '.';
+
+                var label = document.createElement('span');
+                label.className = 'opt-text';
+                label.textContent = q.options[letter];
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', function () {
+                    selectOption(q.n, letter);
+                });
+                options.appendChild(btn);
+            });
+
+            var row = document.createElement('div');
+            row.className = 'reveal-row';
+            var revealBtn = document.createElement('button');
+            revealBtn.type = 'button';
+            revealBtn.className = 'btn-ghost reveal-btn';
+            revealBtn.dataset.key = String(q.n);
+            revealBtn.addEventListener('click', function () {
+                toggleReveal(String(q.n));
+            });
+            row.appendChild(revealBtn);
+
+            var panel = document.createElement('div');
+            panel.className = 'explain-panel';
+            panel.hidden = true;
+
+            var panelHead = document.createElement('div');
+            panelHead.className = 'explain-head';
+            panelHead.textContent = '正确答案：' + q.answer + '. ' + q.options[q.answer];
+
+            var panelText = document.createElement('p');
+            panelText.textContent = '解析：' + q.explain;
+
+            panel.appendChild(panelHead);
+            panel.appendChild(panelText);
+
+            card.appendChild(head);
+            card.appendChild(options);
+            card.appendChild(row);
+            card.appendChild(panel);
+            list.appendChild(card);
+        });
+    }
+
+    /* SECTION: selection logic */
+    function selectOption(number, letter) {
+        if (state.answers[number] === letter) {
+            delete state.answers[number];
+        } else {
+            state.answers[number] = letter;
+        }
+        saveState();
+        refreshChoices();
+        updateStats();
+    }
+
+    function toggleReveal(key) {
+        if (state.revealed[key]) {
+            delete state.revealed[key];
+        } else {
+            state.revealed[key] = true;
+        }
+        saveState();
+        refreshChoices();
+        refreshTranslations();
+        refreshToolbar();
+        updateStats();
+    }
+
+    function allRevealKeys() {
+        var keys = [];
+        QUESTIONS.forEach(function (q) { keys.push(String(q.n)); });
+        TRANSLATIONS.forEach(function (t, index) { keys.push('t' + (index + 1)); });
+        return keys;
+    }
+
+    function revealAll(flag) {
+        allRevealKeys().forEach(function (key) {
+            if (flag) {
+                state.revealed[key] = true;
+            } else {
+                delete state.revealed[key];
+            }
+        });
+        saveState();
+        refreshChoices();
+        refreshTranslations();
+        refreshToolbar();
+        updateStats();
+    }
+
+    function refreshChoices() {
+        document.querySelectorAll('#choiceList .q-card').forEach(function (card) {
+            var number = Number(card.dataset.q);
+            var q = QUESTIONS[number - 1];
+            var chosen = state.answers[number];
+            var shown = !!state.revealed[String(number)];
+
+            card.classList.toggle('answered', !!chosen);
+            card.classList.toggle('answer-shown', shown);
+
+            card.querySelectorAll('.option').forEach(function (btn) {
+                btn.classList.toggle('selected', chosen === btn.dataset.letter);
+                btn.classList.remove('correct', 'wrong');
+                if (!shown) return;
+                if (btn.dataset.letter === q.answer) btn.classList.add('correct');
+                if (chosen && chosen === btn.dataset.letter && chosen !== q.answer) btn.classList.add('wrong');
+            });
+
+            var revealBtn = card.querySelector('.reveal-btn');
+            if (revealBtn) revealBtn.textContent = shown ? '收起答案与解析' : '查看答案与解析';
+
+            var panel = card.querySelector('.explain-panel');
+            if (panel) panel.hidden = !shown;
+        });
+    }
+
+    function refreshTranslations() {
+        document.querySelectorAll('#translationList .text-card').forEach(function (card) {
+            var key = card.dataset.key;
+            var shown = !!state.revealed[key];
+            var panel = card.querySelector('.ref-answer');
+            var btn = card.querySelector('.reveal-btn');
+            if (panel) panel.hidden = !shown;
+            if (btn) btn.textContent = shown ? '收起答案与解析' : '查看答案与解析';
+        });
+    }
+
+    /* SECTION: translation cards */
+    function buildTranslations() {
+        var list = document.getElementById('translationList');
+        list.textContent = '';
+        TRANSLATIONS.forEach(function (item, index) {
+            var n = index + 1;
+            var card = document.createElement('article');
+            card.className = 'text-card';
+            card.dataset.note = 't' + n;
+            card.dataset.key = 't' + n;
+
+            var row = document.createElement('div');
+            row.className = 'en-sentence';
+
+            var num = document.createElement('span');
+            num.className = 'q-num';
+            num.textContent = String(n);
+
+            var text = document.createElement('p');
+            text.className = 'q-text';
+            text.textContent = item.text;
+
+            row.appendChild(num);
+            row.appendChild(text);
+
+            var box = document.createElement('textarea');
+            box.className = 'answer-box';
+            box.rows = 2;
+            box.placeholder = '在这里写出汉语译文…';
+
+            var actions = document.createElement('div');
+            actions.className = 'text-actions';
+
+            var revealBtn = document.createElement('button');
+            revealBtn.type = 'button';
+            revealBtn.className = 'btn-ghost reveal-btn';
+            revealBtn.dataset.key = 't' + n;
+            revealBtn.addEventListener('click', function () {
+                toggleReveal('t' + n);
+            });
+            actions.appendChild(revealBtn);
+
+            var tip = document.createElement('span');
+            tip.className = 'text-tip';
+            tip.textContent = '作答内容会自动保存在本机浏览器中';
+            actions.appendChild(tip);
+
+            var panel = document.createElement('div');
+            panel.className = 'ref-answer';
+            panel.hidden = true;
+
+            var title = document.createElement('div');
+            title.className = 'ref-title';
+            title.textContent = '参考答案';
+
+            var ans = document.createElement('p');
+            ans.textContent = item.answer;
+
+            var exp = document.createElement('p');
+            exp.className = 'ref-explain';
+            exp.textContent = '解析：' + item.explain;
+
+            panel.appendChild(title);
+            panel.appendChild(ans);
+            panel.appendChild(exp);
+
+            card.appendChild(row);
+            card.appendChild(box);
+            card.appendChild(actions);
+            card.appendChild(panel);
+            list.appendChild(card);
+        });
+    }
+
+    /* SECTION: notes */
+    function initNotes() {
+        var boxes = document.querySelectorAll('.text-card .answer-box');
+        boxes.forEach(function (box) {
+            var card = box.closest('.text-card');
+            var key = card.dataset.note;
+            if (state.notes[key]) box.value = state.notes[key];
+            refreshFilled(card);
+            box.addEventListener('input', function () {
+                if (box.value.trim()) {
+                    state.notes[key] = box.value;
+                } else {
+                    delete state.notes[key];
+                }
+                saveState();
+                refreshFilled(card);
+                updateStats();
+            });
+        });
+    }
+
+    function refreshFilled(card) {
+        if (!card || !card.dataset.note || card.dataset.note === 'essay') return;
+        var box = card.querySelector('.answer-box');
+        card.classList.toggle('filled', !!(box && box.value.trim()));
+    }
+
+    /* SECTION: stats */
+    function countWords(text) {
+        var trimmed = text.trim();
+        if (!trimmed) return 0;
+        return trimmed.split(/\s+/).length;
+    }
+
+    function updateStats() {
+        var answered = Object.keys(state.answers).length;
+        var checked = 0;
+        var correct = 0;
+        QUESTIONS.forEach(function (q) {
+            if (!state.revealed[String(q.n)]) return;
+            checked += 1;
+            if (state.answers[q.n] === q.answer) correct += 1;
+        });
+
+        var translated = 0;
+        for (var i = 1; i <= TRANSLATIONS.length; i++) {
+            if (state.notes['t' + i] && state.notes['t' + i].trim()) translated += 1;
+        }
+        var essayBox = document.getElementById('essayBox');
+        var words = essayBox ? countWords(essayBox.value) : 0;
+
+        document.getElementById('answeredCount').textContent = String(answered);
+        document.getElementById('checkedCount').textContent = String(checked);
+        document.getElementById('correctCount').textContent = String(correct);
+        document.getElementById('translatedCount').textContent = String(translated);
+        document.getElementById('essayWords').textContent = String(words);
+        var essayCount = document.getElementById('essayCount');
+        if (essayCount) essayCount.textContent = String(words);
+    }
+
+    /* SECTION: toolbar actions */
+    function refreshToolbar() {
+        var btn = document.getElementById('toggleAllBtn');
+        if (!btn) return;
+        var allShown = allRevealKeys().every(function (key) {
+            return !!state.revealed[key];
+        });
+        btn.textContent = allShown ? '隐藏全部答案' : '显示全部答案';
+        btn.classList.toggle('active', allShown);
+        btn.setAttribute('aria-pressed', allShown ? 'true' : 'false');
+    }
+
+    document.getElementById('toggleAllBtn').addEventListener('click', function () {
+        var allShown = allRevealKeys().every(function (key) {
+            return !!state.revealed[key];
+        });
+        revealAll(!allShown);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+        var hasContent = Object.keys(state.answers).length > 0 || Object.keys(state.notes).length > 0 || Object.keys(state.revealed).length > 0;
+        if (hasContent && !window.confirm('确定要清空所有作答内容和查看记录并重新开始吗？')) return;
+        state.answers = {};
+        state.notes = {};
+        state.revealed = {};
+        saveState();
+        document.querySelectorAll('.text-card .answer-box').forEach(function (box) {
+            box.value = '';
+            refreshFilled(box.closest('.text-card'));
+        });
+        refreshChoices();
+        refreshTranslations();
+        refreshToolbar();
+        updateStats();
+    });
+
+    /* SECTION: essay box */
+    var essayBox = document.getElementById('essayBox');
+    essayBox.addEventListener('input', function () {
+        if (essayBox.value.trim()) {
+            state.notes.essay = essayBox.value;
+        } else {
+            delete state.notes.essay;
+        }
+        saveState();
+        updateStats();
+    });
+
+    /* SECTION: init */
+    loadState();
+    buildChoices();
+    buildTranslations();
+    refreshChoices();
+    refreshTranslations();
+    refreshToolbar();
+    initNotes();
+    if (state.notes.essay) essayBox.value = state.notes.essay;
+    updateStats();
+})();
+</script>
+</body>
+</html>

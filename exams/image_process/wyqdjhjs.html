@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网页前端交互技术 · 题库复习</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+    }
+    button, textarea {
+        font-family: inherit;
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* SECTION: header */
+    .page-header {
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        color: #fff;
+        border-radius: 12px;
+        padding: 26px 24px 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 4px 0;
+        margin-bottom: 10px;
+    }
+    .back-link:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+    .page-header h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+        font-size: 14px;
+        opacity: 0.92;
+    }
+    .exam-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    /* SECTION: progress bar */
+    .sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #e5ebf3;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(74, 144, 226, 0.08);
+        margin-bottom: 24px;
+        backdrop-filter: blur(6px);
+    }
+    .bar-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding: 10px 16px;
+    }
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 18px;
+        font-size: 14px;
+        color: #555;
+    }
+    .stats strong {
+        color: #4a90e2;
+        font-size: 16px;
+    }
+    .bar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .btn-ghost {
+        padding: 8px 14px;
+        min-height: 38px;
+        border: 1px solid #cddff5;
+        background: #fff;
+        color: #357abd;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover {
+        background: #f0f7ff;
+        border-color: #4a90e2;
+    }
+    .btn-ghost.active {
+        background: #e8f2ff;
+        border-color: #4a90e2;
+    }
+
+    /* SECTION: section headings */
+    .section-block {
+        margin-bottom: 28px;
+    }
+    .section-block > h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        color: #2c3e50;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+    }
+    .section-block > h2 .sec-title {
+        min-width: 0;
+    }
+    .section-block > h2 .sec-count {
+        font-size: 13px;
+        font-weight: 400;
+        color: #7b8ba1;
+    }
+    .section-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #4a90e2;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        flex: 0 0 auto;
+    }
+    .section-desc {
+        font-size: 13.5px;
+        color: #7b8ba1;
+        margin: 0 0 14px 40px;
+    }
+
+    /* SECTION: choice cards */
+    .q-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .q-card.answered {
+        border-left-color: #7fb3ee;
+    }
+    .q-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    .q-num {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eaf3ff;
+        color: #357abd;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    .q-body {
+        min-width: 0;
+    }
+    .q-line {
+        font-size: 15.5px;
+        font-weight: 500;
+        color: #2c3e50;
+        line-height: 1.75;
+        overflow-wrap: break-word;
+    }
+    .q-line code {
+        font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 14px;
+        background: #f0f4f9;
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: #2a5f9e;
+    }
+    .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 12px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: #444;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .option:hover {
+        border-color: #4a90e2;
+        background: #f7fbff;
+    }
+    .option.selected {
+        border-color: #4a90e2;
+        background: #eaf3ff;
+        color: #2a5f9e;
+    }
+    .opt-letter {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: #f0f4f9;
+        color: #5b6b80;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-top: 1px;
+    }
+    .option.selected .opt-letter {
+        background: #4a90e2;
+        color: #fff;
+    }
+    .opt-text {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+    .opt-text code {
+        font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 13.5px;
+    }
+
+    /* SECTION: answer reveal */
+    .option.correct {
+        border-color: #3aa876;
+        background: #edf9f3;
+        color: #1e6b4b;
+    }
+    .option.correct .opt-letter {
+        background: #3aa876;
+        color: #fff;
+    }
+    .option.wrong {
+        border-color: #e05b57;
+        background: #fdf1f0;
+        color: #b03a37;
+    }
+    .option.wrong .opt-letter {
+        background: #e05b57;
+        color: #fff;
+    }
+    .reveal-row {
+        margin-top: 12px;
+    }
+    .reveal-btn {
+        min-height: 38px;
+    }
+    .explain-panel {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #f0f7ff;
+        border-left: 3px solid #4a90e2;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.85;
+        color: #3a4a5e;
+    }
+    .explain-panel[hidden] {
+        display: none;
+    }
+    .explain-head {
+        font-weight: 600;
+        color: #2f8f65;
+        margin-bottom: 3px;
+    }
+
+    /* SECTION: coding question */
+    .text-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #dbe9fb;
+    }
+    .text-question {
+        font-size: 15.5px;
+        font-weight: 500;
+        color: #2c3e50;
+        line-height: 1.75;
+        margin-bottom: 10px;
+        overflow-wrap: break-word;
+    }
+    .text-question code {
+        font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 14px;
+        background: #f0f4f9;
+        padding: 1px 5px;
+        border-radius: 4px;
+        color: #2a5f9e;
+    }
+    .text-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 12px;
+        margin-top: 10px;
+    }
+    .text-tip {
+        font-size: 12.5px;
+        color: #93a0b0;
+    }
+    .ref-answer {
+        margin-top: 12px;
+        padding: 14px 16px;
+        background: #f0f7ff;
+        border-left: 3px solid #4a90e2;
+        border-radius: 8px;
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: #3a4a5e;
+    }
+    .ref-answer[hidden] {
+        display: none;
+    }
+    .ref-answer .ref-title {
+        font-weight: 600;
+        color: #357abd;
+        margin-bottom: 4px;
+    }
+    .ref-answer p + p {
+        margin-top: 6px;
+    }
+    .ref-explain {
+        color: #62748a;
+        font-size: 14px;
+    }
+    .code-label {
+        display: inline-block;
+        margin: 12px 0 6px;
+        padding: 3px 10px;
+        background: #e8f2ff;
+        color: #357abd;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .code-block {
+        background: #f6f8fb;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 13px;
+        line-height: 1.75;
+        color: #34495e;
+        overflow-x: auto;
+        white-space: pre;
+        tab-size: 4;
+    }
+
+    /* SECTION: page note */
+    .page-note {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 13px;
+        color: #7b8ba1;
+        line-height: 1.8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .page-footer {
+        text-align: center;
+        color: #9aa7b6;
+        font-size: 12.5px;
+        margin-top: 28px;
+        padding: 8px 0 4px;
+    }
+
+    /* SECTION: responsive */
+    @media (max-width: 640px) {
+        body {
+            padding: 12px;
+        }
+        .page-header {
+            padding: 20px 16px;
+        }
+        .page-header h1 {
+            font-size: 21px;
+        }
+        .bar-inner {
+            padding: 10px 12px;
+        }
+        .q-card, .text-card {
+            padding: 14px;
+        }
+        .options {
+            grid-template-columns: 1fr;
+        }
+        .section-desc {
+            margin-left: 0;
+        }
+        .btn-ghost {
+            min-height: 44px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- SECTION: header -->
+<div class="container">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← 返回课程首页</a>
+        <h1>网页前端交互技术 · 题库复习</h1>
+        <p class="subtitle">选择题 16 题 · 编程题 1 题</p>
+        <div class="exam-meta">
+            <span>📅 2026年1月9日（周六）16:00–17:30</span>
+            <span>📍 教学楼 107 教室</span>
+            <span>📝 机考（闭卷）</span>
+        </div>
+    </header>
+
+    <!-- SECTION: progress -->
+    <div class="sticky-bar">
+        <div class="bar-inner container">
+            <div class="stats">
+                <span>已选 <strong id="answeredCount">0</strong>/16</span>
+                <span>已核对 <strong id="checkedCount">0</strong></span>
+                <span>答对 <strong id="correctCount">0</strong></span>
+            </div>
+            <div class="bar-actions">
+                <button type="button" class="btn-ghost" id="toggleAllBtn" aria-pressed="false">显示全部答案</button>
+                <button type="button" class="btn-ghost" id="resetBtn">清空重做</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: choice -->
+    <section class="section-block">
+        <h2><span class="section-num">I</span><span class="sec-title">选择题</span><span class="sec-count">共 16 题</span></h2>
+        <p class="section-desc">点击选项标记你的答案，再点一次可取消；答完后点击每题下方的「查看答案与解析」核对，也可用顶部的「显示全部答案」。</p>
+        <div id="choiceList"></div>
+    </section>
+
+    <!-- SECTION: coding -->
+    <section class="section-block">
+        <h2><span class="section-num">II</span><span class="sec-title">编程题</span><span class="sec-count">共 1 题</span></h2>
+        <p class="section-desc">先自己动手写一写，再看参考答案与解析。</p>
+        <div id="codingList"></div>
+    </section>
+
+    <!-- SECTION: page note -->
+    <div class="page-note">
+        本页依据《网页前端交互技术题库》整理，题目、选项与参考答案保持原顺序；每题解析为便于复习所补充，仅供参考。作答内容与查看记录保存在本机浏览器中。
+    </div>
+
+    <div class="page-footer">祝考试顺利！</div>
+</div>
+
+<!-- SECTION: scripts -->
+<script>
+(function () {
+    var QUESTIONS = [
+        {
+            n: 1,
+            lines: ['在 HTML 中嵌入 JavaScript，应该使用的标签是（　）'],
+            options: { a: '<style></style>', b: '<scr' + 'ipt><\/scr' + 'ipt>', c: '<js></js>', d: '<javascript></javascript>' },
+            answer: 'b',
+            explain: '<script> 标签用于在 HTML 中嵌入或引用 JavaScript 代码；<style> 标签用于书写 CSS 样式。'
+        },
+        {
+            n: 2,
+            lines: ['JavaScript 中用来声明变量的关键字是（　）'],
+            options: { a: 'var', b: 'define', c: 'letvar', d: 'set' },
+            answer: 'a',
+            explain: 'var 是 JavaScript 中声明变量的关键字（ES6 之后还可用 let、const）；define、letvar、set 都不是声明关键字。'
+        },
+        {
+            n: 3,
+            lines: ['DOM 的中文全称是（　）'],
+            options: { a: '文档对象模型', b: '浏览器对象模型', c: '文档事件模型', d: '网页对象模型' },
+            answer: 'a',
+            explain: 'DOM 是 Document Object Model 的缩写，即“文档对象模型”，它把网页文档表示为节点树结构；浏览器对象模型是 BOM。'
+        },
+        {
+            n: 4,
+            lines: ['想要将新元素 B 插入父元素 A 内部所有子元素的末尾，使用的代码是（　）'],
+            options: { a: 'insertBefore(B)', b: 'appendChild(A)', c: 'appendChild(B)', d: 'A.append(B,0)' },
+            answer: 'c',
+            explain: 'appendChild() 会把指定节点追加到父节点的所有子元素末尾，正确写法是 A.appendChild(B)；insertBefore 是插入到指定子节点之前，B 项参数顺序反了。'
+        },
+        {
+            n: 5,
+            lines: ['下列哪个方法可以根据 id 获取页面元素（　）'],
+            options: { a: 'document.getElementById()', b: 'document.getElementByID()', c: 'document.getElementsById()', d: 'document.id()' },
+            answer: 'a',
+            explain: 'getElementById() 根据 id 获取单个元素，注意 Id 的大小写（小写 d）以及 Element 为单数形式。'
+        },
+        {
+            n: 6,
+            lines: ['下列不属于获取 DOM 元素的方法是（　）'],
+            options: { a: 'getElementsByClassName()', b: 'querySelector()', c: 'removeChild()', d: 'getElementsByName()' },
+            answer: 'c',
+            explain: 'removeChild() 用于删除节点；getElementsByClassName()、querySelector()、getElementsByName() 都可以用来获取 DOM 元素。'
+        },
+        {
+            n: 7,
+            lines: ['下列不属于 DOM 插入元素相关方法的是（　）'],
+            options: { a: 'appendChild', b: 'insertBefore', c: 'cloneNode', d: '以上都不是' },
+            answer: 'c',
+            explain: 'cloneNode() 用于复制节点，并不负责插入；appendChild()、insertBefore() 才是插入节点的方法。'
+        },
+        {
+            n: 8,
+            lines: ['获取元素父节点的属性是（　）'],
+            options: { a: 'parentNode', b: 'children', c: 'childNodes', d: 'previousElementSibling' },
+            answer: 'a',
+            explain: 'parentNode 返回当前元素的父节点；children、childNodes 返回子节点，previousElementSibling 返回前一个兄弟元素。'
+        },
+        {
+            n: 9,
+            lines: ['现有代码：<div><em>绿叶学习网</em></div>，div 的 innerHTML 获取结果是（　）'],
+            options: { a: '绿叶学习网', b: '绿叶学习网**', c: '空字符串', d: '<em>绿叶学习网</em>' },
+            answer: 'd',
+            explain: 'innerHTML 返回元素内部的 HTML 源码，会连同 <em> 标签本身一起返回；若只要纯文本，应使用 innerText 或 textContent。'
+        },
+        {
+            n: 10,
+            lines: ['JavaScript 中数组的下标起始值是（　）'],
+            options: { a: '1', b: '0', c: '随机', d: '自定义' },
+            answer: 'b',
+            explain: 'JavaScript 数组下标从 0 开始，第一个元素的下标是 0。'
+        },
+        {
+            n: 11,
+            lines: ['已知数组 var arr = [10,20,30]，获取第 2 个元素写法正确的是（　）'],
+            options: { a: 'arr[10]', b: 'arr[1]', c: 'arr[20]', d: 'arr[3]' },
+            answer: 'b',
+            explain: '下标从 0 开始，第 2 个元素的下标是 1，所以用 arr[1]，得到 20。'
+        },
+        {
+            n: 12,
+            lines: ['按下键盘任意按键时会触发的事件是（　）'],
+            options: { a: 'onfocus', b: 'onsubmit', c: 'onmousedown', d: 'onkeydown' },
+            answer: 'd',
+            explain: 'onkeydown 在按下键盘按键时触发；onfocus 是获得焦点，onsubmit 是表单提交，onmousedown 是鼠标按下。'
+        },
+        {
+            n: 13,
+            lines: ['鼠标单击事件是（　）'],
+            options: { a: 'onclick', b: 'onmouseover', c: 'onmousedown', d: 'onmousemove' },
+            answer: 'a',
+            explain: 'onclick 是鼠标单击事件；onmouseover 是鼠标移入，onmousedown 是鼠标按下，onmousemove 是鼠标移动。'
+        },
+        {
+            n: 14,
+            lines: ['关于键盘事件执行顺序，描述正确的是（　）'],
+            options: { a: 'onkeyup 先于 onkeydown 执行', b: '两个事件同时触发', c: 'onkeydown 先执行，之后执行 onkeyup', d: '没有固定顺序' },
+            answer: 'c',
+            explain: '按键时先触发 keydown（按下），松开按键后再触发 keyup，所以 onkeydown 先于 onkeyup 执行。'
+        },
+        {
+            n: 15,
+            lines: ['removeEventListener() 的作用是（　）'],
+            options: { a: '解除事件监听器绑定的事件', b: '添加事件处理器', c: '删除 DOM 元素', d: '获取事件对象' },
+            answer: 'a',
+            explain: 'removeEventListener() 用来移除通过 addEventListener() 绑定的事件监听器；添加事件监听应使用 addEventListener()。'
+        },
+        {
+            n: 16,
+            lines: ['关于 alert() 和 confirm() 说法正确的是（　）'],
+            options: {
+                a: 'alert() 和 confirm() 都是 window 对象的方法',
+                b: 'alert() 和 confirm() 功能相同',
+                c: 'alert() 的功能是显示带有“确定”和“取消”按钮的对话框',
+                d: 'confirm() 的功能是显示带有“确定”按钮的对话框'
+            },
+            answer: 'a',
+            explain: 'alert() 和 confirm() 都是 window 对象的方法；alert() 只有“确定”按钮，confirm() 有“确定”和“取消”按钮，两者功能不同。'
+        }
+    ];
+
+    var CODING = {
+        prompt: '请使用两种方法在 body 元素中插入一个按钮：<input id="btn" type="button" value="按钮"/>，一种是使用 appendChild() 方法，另外一种是使用 innerHTML 属性。',
+        parts: [
+            {
+                label: '方法一：使用 appendChild()',
+                code: [
+                    '<!DOCTYPE html>',
+                    '<html>',
+                    '<head>',
+                    '    <meta charset="utf-8" />',
+                    '    <title></title>',
+                    '    <script>',
+                    '        window.onload = function ()',
+                    '        {',
+                    '            var oInput = document.createElement("input");',
+                    '            oInput.id = "btn";',
+                    '            oInput.type = "button";',
+                    '            oInput.value = "按钮";',
+                    '            document.body.appendChild(oInput);',
+                    '        }',
+                    '    <\/script>',
+                    '</head>',
+                    '<body>',
+                    '</body>',
+                    '</html>'
+                ].join('\n')
+            },
+            {
+                label: '方法二：使用 innerHTML 属性',
+                code: [
+                    '<!DOCTYPE html>',
+                    '<html>',
+                    '<head>',
+                    '    <meta charset="utf-8" />',
+                    '    <title></title>',
+                    '    <script>',
+                    '        window.onload = function ()',
+                    '        {',
+                    '            document.body.innerHTML = \'<input id="btn" type="button" value="按钮">\';',
+                    '        }',
+                    '    <\/script>',
+                    '</head>',
+                    '<body>',
+                    '</body>',
+                    '</html>'
+                ].join('\n')
+            }
+        ],
+        explain: 'appendChild() 需要先用 createElement() 创建一个 input 节点，再设置 id、type、value 等属性，最后追加到 document.body 中；innerHTML 则是直接把 HTML 字符串写入 body，写法更简洁，但会覆盖 body 中原有的内容。两种写法都放在 window.onload 中，以确保在 DOM 加载完成后再执行。'
+    };
+
+    var STORAGE_KEY = 'web-frontend-interaction-quiz-v1';
+    var state = { answers: {}, revealed: {} };
+
+    function loadState() {
+        try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+                if (data.answers && typeof data.answers === 'object') state.answers = data.answers;
+                if (data.revealed && typeof data.revealed === 'object') state.revealed = data.revealed;
+            }
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    function saveState() {
+        try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+            /* 本地存储不可用时静默跳过 */
+        }
+    }
+
+    /* SECTION: render choice cards */
+    function buildChoices() {
+        var list = document.getElementById('choiceList');
+        list.textContent = '';
+        QUESTIONS.forEach(function (q) {
+            var card = document.createElement('article');
+            card.className = 'q-card';
+            card.dataset.q = String(q.n);
+
+            var head = document.createElement('div');
+            head.className = 'q-head';
+
+            var num = document.createElement('span');
+            num.className = 'q-num';
+            num.textContent = String(q.n);
+
+            var body = document.createElement('div');
+            body.className = 'q-body';
+            q.lines.forEach(function (line) {
+                var p = document.createElement('p');
+                p.className = 'q-line';
+                p.textContent = line;
+                body.appendChild(p);
+            });
+
+            head.appendChild(num);
+            head.appendChild(body);
+
+            var options = document.createElement('div');
+            options.className = 'options';
+
+            Object.keys(q.options).forEach(function (letter) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option';
+                btn.dataset.q = String(q.n);
+                btn.dataset.letter = letter;
+
+                var badge = document.createElement('span');
+                badge.className = 'opt-letter';
+                badge.textContent = letter + '.';
+
+                var label = document.createElement('span');
+                label.className = 'opt-text';
+                label.textContent = q.options[letter];
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', function () {
+                    selectOption(q.n, letter);
+                });
+                options.appendChild(btn);
+            });
+
+            var row = document.createElement('div');
+            row.className = 'reveal-row';
+            var revealBtn = document.createElement('button');
+            revealBtn.type = 'button';
+            revealBtn.className = 'btn-ghost reveal-btn';
+            revealBtn.dataset.key = String(q.n);
+            revealBtn.addEventListener('click', function () {
+                toggleReveal(String(q.n));
+            });
+            row.appendChild(revealBtn);
+
+            var panel = document.createElement('div');
+            panel.className = 'explain-panel';
+            panel.hidden = true;
+
+            var panelHead = document.createElement('div');
+            panelHead.className = 'explain-head';
+            panelHead.textContent = '正确答案：' + q.answer.toUpperCase() + '. ' + q.options[q.answer];
+
+            var panelText = document.createElement('p');
+            panelText.textContent = '解析：' + q.explain;
+
+            panel.appendChild(panelHead);
+            panel.appendChild(panelText);
+
+            card.appendChild(head);
+            card.appendChild(options);
+            card.appendChild(row);
+            card.appendChild(panel);
+            list.appendChild(card);
+        });
+    }
+
+    /* SECTION: selection logic */
+    function selectOption(number, letter) {
+        if (state.answers[number] === letter) {
+            delete state.answers[number];
+        } else {
+            state.answers[number] = letter;
+        }
+        saveState();
+        refreshChoices();
+        updateStats();
+    }
+
+    function toggleReveal(key) {
+        if (state.revealed[key]) {
+            delete state.revealed[key];
+        } else {
+            state.revealed[key] = true;
+        }
+        saveState();
+        refreshChoices();
+        refreshCoding();
+        refreshToolbar();
+        updateStats();
+    }
+
+    function allRevealKeys() {
+        var keys = [];
+        QUESTIONS.forEach(function (q) { keys.push(String(q.n)); });
+        keys.push('coding');
+        return keys;
+    }
+
+    function revealAll(flag) {
+        allRevealKeys().forEach(function (key) {
+            if (flag) {
+                state.revealed[key] = true;
+            } else {
+                delete state.revealed[key];
+            }
+        });
+        saveState();
+        refreshChoices();
+        refreshCoding();
+        refreshToolbar();
+        updateStats();
+    }
+
+    function refreshChoices() {
+        document.querySelectorAll('#choiceList .q-card').forEach(function (card) {
+            var number = Number(card.dataset.q);
+            var q = QUESTIONS[number - 1];
+            var chosen = state.answers[number];
+            var shown = !!state.revealed[String(number)];
+
+            card.classList.toggle('answered', !!chosen);
+
+            card.querySelectorAll('.option').forEach(function (btn) {
+                btn.classList.toggle('selected', chosen === btn.dataset.letter);
+                btn.classList.remove('correct', 'wrong');
+                if (!shown) return;
+                if (btn.dataset.letter === q.answer) btn.classList.add('correct');
+                if (chosen && chosen === btn.dataset.letter && chosen !== q.answer) btn.classList.add('wrong');
+            });
+
+            var revealBtn = card.querySelector('.reveal-btn');
+            if (revealBtn) revealBtn.textContent = shown ? '收起答案与解析' : '查看答案与解析';
+
+            var panel = card.querySelector('.explain-panel');
+            if (panel) panel.hidden = !shown;
+        });
+    }
+
+    /* SECTION: coding card */
+    function buildCoding() {
+        var list = document.getElementById('codingList');
+        list.textContent = '';
+
+        var card = document.createElement('article');
+        card.className = 'text-card';
+        card.dataset.key = 'coding';
+
+        var prompt = document.createElement('p');
+        prompt.className = 'text-question';
+        prompt.textContent = CODING.prompt;
+
+        var actions = document.createElement('div');
+        actions.className = 'text-actions';
+
+        var revealBtn = document.createElement('button');
+        revealBtn.type = 'button';
+        revealBtn.className = 'btn-ghost reveal-btn';
+        revealBtn.addEventListener('click', function () {
+            toggleReveal('coding');
+        });
+        actions.appendChild(revealBtn);
+
+        var tip = document.createElement('span');
+        tip.className = 'text-tip';
+        tip.textContent = '建议先自己写一遍，再对照参考答案';
+        actions.appendChild(tip);
+
+        var panel = document.createElement('div');
+        panel.className = 'ref-answer';
+        panel.hidden = true;
+
+        var title = document.createElement('div');
+        title.className = 'ref-title';
+        title.textContent = '参考答案';
+
+        panel.appendChild(title);
+
+        CODING.parts.forEach(function (part) {
+            var label = document.createElement('span');
+            label.className = 'code-label';
+            label.textContent = part.label;
+
+            var pre = document.createElement('pre');
+            pre.className = 'code-block';
+            pre.textContent = part.code;
+
+            panel.appendChild(label);
+            panel.appendChild(pre);
+        });
+
+        var explain = document.createElement('p');
+        explain.className = 'ref-explain';
+        explain.textContent = '解析：' + CODING.explain;
+
+        panel.appendChild(explain);
+
+        card.appendChild(prompt);
+        card.appendChild(actions);
+        card.appendChild(panel);
+        list.appendChild(card);
+    }
+
+    function refreshCoding() {
+        var card = document.querySelector('#codingList .text-card');
+        if (!card) return;
+        var shown = !!state.revealed.coding;
+        var panel = card.querySelector('.ref-answer');
+        var btn = card.querySelector('.reveal-btn');
+        if (panel) panel.hidden = !shown;
+        if (btn) btn.textContent = shown ? '收起参考答案' : '查看参考答案';
+    }
+
+    /* SECTION: stats */
+    function updateStats() {
+        var answered = Object.keys(state.answers).length;
+        var checked = 0;
+        var correct = 0;
+        QUESTIONS.forEach(function (q) {
+            if (!state.revealed[String(q.n)]) return;
+            checked += 1;
+            if (state.answers[q.n] === q.answer) correct += 1;
+        });
+
+        document.getElementById('answeredCount').textContent = String(answered);
+        document.getElementById('checkedCount').textContent = String(checked);
+        document.getElementById('correctCount').textContent = String(correct);
+    }
+
+    /* SECTION: toolbar actions */
+    function refreshToolbar() {
+        var btn = document.getElementById('toggleAllBtn');
+        if (!btn) return;
+        var allShown = allRevealKeys().every(function (key) {
+            return !!state.revealed[key];
+        });
+        btn.textContent = allShown ? '隐藏全部答案' : '显示全部答案';
+        btn.classList.toggle('active', allShown);
+        btn.setAttribute('aria-pressed', allShown ? 'true' : 'false');
+    }
+
+    document.getElementById('toggleAllBtn').addEventListener('click', function () {
+        var allShown = allRevealKeys().every(function (key) {
+            return !!state.revealed[key];
+        });
+        revealAll(!allShown);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+        var hasContent = Object.keys(state.answers).length > 0 || Object.keys(state.revealed).length > 0;
+        if (hasContent && !window.confirm('确定要清空所有作答内容和查看记录并重新开始吗？')) return;
+        state.answers = {};
+        state.revealed = {};
+        saveState();
+        refreshChoices();
+        refreshCoding();
+        refreshToolbar();
+        updateStats();
+    });
+
+    /* SECTION: init */
+    loadState();
+    buildChoices();
+    buildCoding();
+    refreshChoices();
+    refreshCoding();
+    refreshToolbar();
+    updateStats();
+})();
+</script>
+</body>
+</html>
