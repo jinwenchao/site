@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
             background: #f5f7fa;
@@ -17,10 +19,12 @@
             line-height: 1.6;
             padding: 20px;
         }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
         }
+
         header {
             text-align: center;
             margin-bottom: 40px;
@@ -28,24 +32,28 @@
             background: linear-gradient(135deg, #4a90e2, #357abd);
             color: white;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
+
         header h1 {
             font-size: 28px;
             margin-bottom: 8px;
         }
+
         header p {
             font-size: 15px;
             opacity: 0.9;
         }
+
         .course-card {
             background: white;
             border-radius: 12px;
             padding: 24px;
             margin-bottom: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             border-left: 5px solid #4a90e2;
         }
+
         .course-card h2 {
             font-size: 20px;
             color: #2c3e50;
@@ -54,23 +62,28 @@
             align-items: center;
             gap: 8px;
         }
+
         .course-card h2::before {
             content: "📚";
             font-size: 22px;
         }
+
         .section {
             margin-bottom: 16px;
         }
+
         .section-title {
             font-weight: 600;
             color: #4a90e2;
             font-size: 15px;
             margin-bottom: 6px;
         }
+
         .section p {
             font-size: 14px;
             color: #555;
         }
+
         .exam-info {
             background: #f0f7ff;
             padding: 12px 16px;
@@ -80,11 +93,13 @@
             gap: 20px;
             font-size: 14px;
         }
+
         .exam-info span {
             display: flex;
             align-items: center;
             gap: 6px;
         }
+
         .review-btn {
             display: inline-block;
             margin-top: 8px;
@@ -97,9 +112,52 @@
             font-weight: 500;
             transition: background 0.2s;
         }
+
         .review-btn:hover {
             background: #357abd;
         }
+
+        /* add_new */
+        .review-btn.is-disabled {
+            background: #d5dbe3;
+            color: #8b97a6;
+            cursor: not-allowed;
+            position: relative;
+        }
+
+        .review-btn.is-disabled:hover {
+            background: #d5dbe3;
+        }
+
+        .review-btn.is-disabled::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 8px);
+            transform: translate(-50%, 4px);
+            background: rgba(40, 48, 58, 0.92);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+            padding: 5px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .review-btn.is-disabled:hover::after,
+        .review-btn.is-disabled:focus::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+
         footer {
             text-align: center;
             margin-top: 40px;
@@ -107,16 +165,19 @@
             color: #888;
             font-size: 13px;
         }
+
         @media (max-width: 600px) {
             header h1 {
                 font-size: 22px;
             }
+
             .course-card {
                 padding: 18px;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -124,7 +185,32 @@
             <p>课程简介 · 考试时间地点 · 点击复习要点查看详情</p>
         </header>
 
-        <!-- 课程1 -->
+        <!-- 课程1  计算机应用基础-->
+        <div class="course-card">
+            <h2>计算机应用基础</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>计算机的基础操作知识，包括office三件套文档处理工具word、图标处理工具Excel和幻灯片的处理工具PPT的使用和操作</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月9日（周六） 8:30–10:00</span>
+                    <span>📍 地点：教学楼 109教室 </span>
+                    <span>📅 考试形式：机考（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <!-- <a href="image_process/black.html" class="review-btn">点击查看详细复习要点 →</a> -->
+                <a href="javascript:void(0)" class="review-btn is-disabled" aria-disabled="true" data-tip="暂无题库"
+                    onclick="return false;">
+                    点击查看详细复习要点 →
+                </a>
+            </div>
+        </div>
+
+        <!-- 课程2 -->
         <div class="course-card">
             <h2>图形图像处理2</h2>
             <div class="section">
@@ -134,8 +220,9 @@
             <div class="section">
                 <div class="section-title">考试时间与地点</div>
                 <div class="exam-info">
-                    <span>📅 时间：2026年1月12日（周一） 09:00–11:00</span>
-                    <span>📍 地点：教学楼A座 301教室</span>
+                    <span>📅 时间：2026年1月9日（周六） 11:00–12:30</span>
+                    <span>📍 地点：教学楼 107教室 </span>
+                    <span>📅 考试形式：机考（闭卷）</span>
                 </div>
             </div>
             <div class="section">
@@ -144,9 +231,131 @@
             </div>
         </div>
 
-        <!-- 课程2 -->
+        <!-- 课程3 -->
         <div class="course-card">
-            <h2>大学英语（三）</h2>
+            <h2>网页制作新技术</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>HTML5和CSS3的知识介绍和使用</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月9日（周六） 09:00–11:00</span>
+                    <span>📍 地点：教学楼 107教室 </span>
+                    <span>📅 考试形式：机考（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <!-- <a href="image_process/black.html" class="review-btn">点击查看详细复习要点 →</a> -->
+                                 <a href="javascript:void(0)" class="review-btn is-disabled" aria-disabled="true" data-tip="暂无题库"
+                    onclick="return false;">
+                    点击查看详细复习要点 →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- 课程4 -->
+        <div class="course-card">
+            <h2>网页前端交互技术</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>Javascript的知识介绍和使用</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月9日（周六） 16:00–17:30</span>
+                    <span>📍 地点：教学楼 107教室 </span>
+                    <span>📅 考试形式：机考（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <a href="image_process/wyqdjhjs.html" class="review-btn">点击查看详细复习要点 →</a>
+            </div>
+        </div>
+
+        <!-- 课程5 -->
+        <div class="course-card">
+            <h2>毛泽东思想和中国特色社会主义理论体系概论</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>系统阐述毛泽东思想的基本立场、观点和方法，帮助学生树立正确的世界观、人生观和价值观，培养理论思维能力。</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月10日（周日） 8:30–10:00</span>
+                    <span>📍 地点：教学楼 304教室 </span>
+                    <span>📅 考试形式：笔试（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <!-- <a href="image_process/black.html" class="review-btn">点击查看详细复习要点 →</a> -->
+                <a href="javascript:void(0)" class="review-btn is-disabled" aria-disabled="true" data-tip="暂无题库"
+                    onclick="return false;">
+                    点击查看详细复习要点 →
+                </a>
+            </div>
+        </div>
+
+        <!-- 课程6 -->
+        <div class="course-card">
+            <h2>设计基础1</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>系统阐述人物的感官和对外物美的欣赏和设计。</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月10日（周日） 11:00–12:30</span>
+                    <span>📍 地点：教学楼 107教室 </span>
+                    <span>📅 考试形式：机考（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <!-- <a href="image_process/black.html" class="review-btn">点击查看详细复习要点 →</a> -->
+                <a href="javascript:void(0)" class="review-btn is-disabled" aria-disabled="true" data-tip="暂无题库"
+                    onclick="return false;">
+                    点击查看详细复习要点 →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- 课程7 -->
+        <div class="course-card">
+            <h2>心理健康教育</h2>
+            <div class="section">
+                <div class="section-title">课程介绍</div>
+                <p>系统阐述作为个人的认知和感官，帮助学生树立正确的世界观、人生观和价值观，培养理论思维能力。</p>
+            </div>
+            <div class="section">
+                <div class="section-title">考试时间与地点</div>
+                <div class="exam-info">
+                    <span>📅 时间：2026年1月10日（周日） 13:30–15:00</span>
+                    <span>📍 地点：教学楼 301教室 </span>
+                    <span>📅 考试形式：笔试（闭卷）</span>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">复习要点</div>
+                <a href="image_process/xljkjy.html" class="review-btn">点击查看详细复习要点 →</a>
+            </div>
+        </div>
+
+
+
+
+        <!-- 课程8 -->
+        <div class="course-card">
+            <h2>大学英语</h2>
             <div class="section">
                 <div class="section-title">课程介绍</div>
                 <p>本课程以提升学生英语综合应用能力为目标，涵盖听力、阅读、写作与口语训练，重点培养学术英语表达能力。</p>
@@ -154,60 +363,22 @@
             <div class="section">
                 <div class="section-title">考试时间与地点</div>
                 <div class="exam-info">
-                    <span>📅 时间：2026年1月14日（周三） 14:00–16:00</span>
-                    <span>📍 地点：外语楼 205教室</span>
+                    <span>📅 时间：2026年1月10日（周三） 16:00–17:30</span>
+                    <span>📍 地点：教学楼 301教室 </span>
+                    <span>📅 考试形式：笔试（闭卷）</span>
                 </div>
             </div>
             <div class="section">
                 <div class="section-title">复习要点</div>
-                <a href="english.html" class="review-btn">点击查看详细复习要点 →</a>
-            </div>
-        </div>
-
-        <!-- 课程3 -->
-        <div class="course-card">
-            <h2>计算机基础</h2>
-            <div class="section">
-                <div class="section-title">课程介绍</div>
-                <p>介绍计算机系统组成、操作系统基础、办公软件应用以及简单编程入门，帮助学生掌握基本的信息处理能力。</p>
-            </div>
-            <div class="section">
-                <div class="section-title">考试时间与地点</div>
-                <div class="exam-info">
-                    <span>📅 时间：2026年1月16日（周五） 09:00–11:00</span>
-                    <span>📍 地点：计算机中心 机房B2</span>
-                </div>
-            </div>
-            <div class="section">
-                <div class="section-title">复习要点</div>
-                <a href="computer.html" class="review-btn">点击查看详细复习要点 →</a>
-            </div>
-        </div>
-
-        <!-- 课程4 -->
-        <div class="course-card">
-            <h2>马克思主义基本原理</h2>
-            <div class="section">
-                <div class="section-title">课程介绍</div>
-                <p>系统阐述马克思主义的基本立场、观点和方法，帮助学生树立正确的世界观、人生观和价值观，培养理论思维能力。</p>
-            </div>
-            <div class="section">
-                <div class="section-title">考试时间与地点</div>
-                <div class="exam-info">
-                    <span>📅 时间：2026年1月18日（周日） 14:00–16:00</span>
-                    <span>📍 地点：教学楼B座 大阶梯教室</span>
-                </div>
-            </div>
-            <div class="section">
-                <div class="section-title">复习要点</div>
-                <a href="marxism.html" class="review-btn">点击查看详细复习要点 →</a>
+                <a href="image_process/English-v2.html" class="review-btn">点击查看详细复习要点 →</a>
             </div>
         </div>
 
         <footer>
             <p>提示：以上为示例课程信息，请根据实际课程安排进行修改。<br>
-            祝各位同学考试顺利！</p>
+                祝各位同学考试顺利！</p>
         </footer>
     </div>
 </body>
+
 </html>
