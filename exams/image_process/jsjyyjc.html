@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机应用基础 · 期末复习</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        padding: 20px;
+    }
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* SECTION: header */
+    .page-header {
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        color: #fff;
+        border-radius: 12px;
+        padding: 26px 24px 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 4px 0;
+        margin-bottom: 10px;
+    }
+    .back-link:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+    .page-header h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+    .page-header .subtitle {
+        font-size: 14px;
+        opacity: 0.92;
+    }
+    .exam-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 16px;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        font-size: 13px;
+    }
+
+    /* SECTION: overview */
+    .overview-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 22px 24px 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .overview-card .eyebrow {
+        font-size: 12px;
+        color: #7b8ba1;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+    }
+    .overview-card h2 {
+        font-size: 22px;
+        color: #2c3e50;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+    .overview-card p.lead {
+        font-size: 14px;
+        color: #5c6b80;
+    }
+    .overview-card p.lead strong {
+        color: #4a90e2;
+    }
+    .score-bar {
+        display: flex;
+        width: 100%;
+        height: 34px;
+        margin-top: 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        font-size: 12px;
+        color: #fff;
+        font-weight: 600;
+    }
+    .score-bar div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 0 6px;
+    }
+    .score-bar .seg-word {
+        flex: 30;
+        background: #4a90e2;
+    }
+    .score-bar .seg-excel {
+        flex: 30;
+        background: #2f9e6e;
+    }
+    .score-bar .seg-ppt {
+        flex: 40;
+        background: #7a5af8;
+    }
+
+    /* SECTION: exam blocks */
+    .exam-block {
+        background: #fff;
+        border-radius: 12px;
+        padding: 22px 24px 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        border-left: 5px solid #4a90e2;
+    }
+    .exam-block.excel {
+        border-left-color: #2f9e6e;
+    }
+    .exam-block.ppt {
+        border-left-color: #7a5af8;
+    }
+    .block-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    .block-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #eaf3ff;
+        color: #357abd;
+        font-size: 13px;
+        font-weight: 700;
+        flex: 0 0 auto;
+    }
+    .exam-block.excel .block-num {
+        background: #e8f7ef;
+        color: #24805a;
+    }
+    .exam-block.ppt .block-num {
+        background: #f0ecff;
+        color: #6242d8;
+    }
+    .block-head h2 {
+        font-size: 21px;
+        color: #2c3e50;
+        line-height: 1.3;
+    }
+    .block-score {
+        margin-left: auto;
+        font-size: 13px;
+        color: #7b8ba1;
+        background: #f4f7fb;
+        border-radius: 999px;
+        padding: 3px 12px;
+        white-space: nowrap;
+    }
+    .block-lead {
+        font-size: 14px;
+        color: #55657a;
+        margin-bottom: 12px;
+    }
+    .task-list {
+        list-style: none;
+        counter-reset: task;
+        margin: 0 0 16px 0;
+    }
+    .task-list li {
+        counter-increment: task;
+        position: relative;
+        padding-left: 32px;
+        font-size: 14.5px;
+        color: #445366;
+        line-height: 1.8;
+        margin-bottom: 4px;
+    }
+    .task-list li::before {
+        content: counter(task);
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        background: #eef4fc;
+        color: #4a90e2;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 21px;
+        text-align: center;
+    }
+    .exam-block.excel .task-list li::before {
+        background: #edf8f2;
+        color: #2f9e6e;
+    }
+    .exam-block.ppt .task-list li::before {
+        background: #f1edff;
+        color: #6242d8;
+    }
+    .download-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 12px;
+        padding-top: 4px;
+    }
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 10px 22px;
+        background: #4a90e2;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 0.2s, box-shadow 0.2s;
+        box-shadow: 0 2px 6px rgba(74, 144, 226, 0.25);
+    }
+    .download-btn:hover {
+        background: #357abd;
+        box-shadow: 0 3px 10px rgba(74, 144, 226, 0.35);
+    }
+    .exam-block.excel .download-btn {
+        background: #2f9e6e;
+        box-shadow: 0 2px 6px rgba(47, 158, 110, 0.25);
+    }
+    .exam-block.excel .download-btn:hover {
+        background: #24805a;
+    }
+    .exam-block.ppt .download-btn {
+        background: #7a5af8;
+        box-shadow: 0 2px 6px rgba(122, 90, 248, 0.25);
+    }
+    .exam-block.ppt .download-btn:hover {
+        background: #6242d8;
+    }
+    .file-name {
+        font-size: 12.5px;
+        color: #98a5b5;
+    }
+
+    /* SECTION: final note */
+    .final-note {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 13.5px;
+        color: #5d6d82;
+        line-height: 1.9;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border-left: 4px solid #4a90e2;
+        margin-top: 6px;
+    }
+    .final-note strong {
+        color: #357abd;
+    }
+    .page-footer {
+        text-align: center;
+        color: #9aa7b6;
+        font-size: 12.5px;
+        margin-top: 26px;
+        padding: 8px 0 4px;
+    }
+
+    /* SECTION: responsive */
+    @media (max-width: 640px) {
+        body {
+            padding: 12px;
+        }
+        .page-header {
+            padding: 20px 16px;
+        }
+        .page-header h1 {
+            font-size: 21px;
+        }
+        .overview-card, .exam-block {
+            padding: 17px 16px;
+        }
+        .block-head h2 {
+            font-size: 18px;
+        }
+        .score-bar {
+            height: auto;
+            display: block;
+            font-size: 12px;
+        }
+        .score-bar div {
+            justify-content: flex-start;
+            padding: 6px 12px;
+        }
+        .download-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- SECTION: header -->
+<div class="container">
+    <header class="page-header">
+        <a class="back-link" href="../index.html">← 返回课程首页</a>
+        <h1>计算机应用基础 · 期末复习</h1>
+        <p class="subtitle">《计算机基础》期末考试复习试题 · WORD / EXCEL / PPT</p>
+        <div class="exam-meta">
+            <span>📅 2026年1月9日（周六）8:30–10:00</span>
+            <span>📍 教学楼 109 教室</span>
+            <span>📝 机考（闭卷）</span>
+        </div>
+    </header>
+
+    <!-- SECTION: overview -->
+    <section class="overview-card">
+        <p class="eyebrow">北京市海淀区职工大学 · 2026 年秋季学期</p>
+        <h2>《计算机基础》期末考试复习试题</h2>
+        <p class="lead">本套试题分为三部分内容：<strong>WORD、EXCEL、PPT</strong>，满分为 100 分。请按各题要求完成操作，并将文件另存为“本人姓名”。</p>
+        <div class="score-bar" aria-label="分数构成：WORD 30分，EXCEL 30分，PPT 40分">
+            <div class="seg-word">WORD 30分</div>
+            <div class="seg-excel">EXCEL 30分</div>
+            <div class="seg-ppt">PPT 40分</div>
+        </div>
+    </section>
+
+    <!-- SECTION: word -->
+    <section class="exam-block" id="word">
+        <div class="block-head">
+            <span class="block-num">01</span>
+            <h2>Word试题</h2>
+            <span class="block-score">30 分</span>
+        </div>
+        <p class="block-lead">打开素材文件夹下的 “WORD试题”文件，按要求完成以下操作</p>
+        <ol class="task-list">
+            <li>将第一行标题改为粗黑体三号居中，并加下划线，与文字留有 6 磅距离。</li>
+            <li>正文行距为 1.5 倍行距。</li>
+            <li>正文设置为楷体、小四号，分为 2 栏，每段首行缩进 2 个字符。</li>
+            <li>在第五段正文中插入“素材”文件中的图片“BY.jpg”。</li>
+            <li>完成操作后将文件另存成“本人姓名”。</li>
+        </ol>
+        <div class="download-row">
+            <a class="download-btn" href="WORD试题.doc" download>⬇ 下载 WORD试题</a>
+            <span class="file-name">WORD试题.docx</span>
+        </div>
+    </section>
+
+    <!-- SECTION: excel -->
+    <section class="exam-block excel" id="excel">
+        <div class="block-head">
+            <span class="block-num">02</span>
+            <h2>EXCEL试题</h2>
+            <span class="block-score">30 分</span>
+        </div>
+        <p class="block-lead">打开素材文件夹下的 “EXCEL试题”文件，按要求完成以下操作</p>
+        <ol class="task-list">
+            <li>请完成第 1 题、第 3 题。</li>
+            <li>操作完成后将文件另存成“本人姓名”。</li>
+        </ol>
+        <div class="download-row">
+            <a class="download-btn" href="excel试题.xls" download>⬇ 下载 EXCEL试题</a>
+            <span class="file-name">EXCEL试题.xlsx</span>
+        </div>
+    </section>
+
+    <!-- SECTION: ppt -->
+    <section class="exam-block ppt" id="ppt">
+        <div class="block-head">
+            <span class="block-num">03</span>
+            <h2>PPT试题</h2>
+            <span class="block-score">40 分</span>
+        </div>
+        <p class="block-lead">打开素材文件夹下的 “PPT试题”文件，按要求完成以下操作</p>
+        <ol class="task-list">
+            <li>请大家给幻灯片设定符合明星演唱会宣传风格的主题，为你的演示文稿设置一个恰当的主题。</li>
+            <li>PPT 素材中既包含文字又包含图片，请你将图文合理结合，并进行一定的美化，使幻灯片中的图片与文字的结合相得益彰。</li>
+            <li>设置好幻灯片中各项内容的动画效果。除最基本的进入式和退出式动画，使用强调式动画及路径动画。在合理的位置插入超级链接及视频文件，并使得视频文件能够自动播放。</li>
+            <li>操作完成后将文件另存成“本人姓名”。</li>
+        </ol>
+        <div class="download-row">
+            <a class="download-btn" href="PPT试题.pptx" download>⬇ 下载 PPT试题</a>
+            <span class="file-name">PPT试题.pptx</span>
+        </div>
+    </section>
+
+    <!-- SECTION: final note -->
+    <div class="final-note">
+        三部分试题做完后，请将 3 个文件一起压缩成 <strong>“本人姓名”</strong> 提交即可。<br>
+        提示：点击上方下载按钮，将下载与本页面同一目录下的对应试题文件。
+    </div>
+
+    <div class="page-footer">祝考试顺利！</div>
+</div>
+
+</body>
+</html>
